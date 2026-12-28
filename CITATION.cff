@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Astana 3D"
+abstract: "Astana in 3D from OpenStreetMap data, opens in a browser: astana.talentless.studio. 50,464 buildings, address search in three languages, a walk in the streets, blizzard and night. Comes with an importer for Blender."
+authors:
+  - name: "Talentless Studio"
+    website: "https://talentless.studio/en/"
+    city: "Almaty"
+    country: "KZ"
+repository-code: "https://github.com/Talentless-Studio/astana-3d"
+url: "https://astana.talentless.studio/"
+license: MIT

@@ -4,7 +4,7 @@
 
 All of Astana on a scale of 1:1, in a browser: 50,464 buildings inside the city limits, their streets and the steppe around them, built from OpenStreetMap. Find your house from above, step out to its door, then walk on, drive, or fly over the roofs as an eagle. Raise a blizzard. 39 easter eggs are hidden on the way.
 
-The address will be https://astana.talentless.studio/
+Open it: https://astana.talentless.studio/
 
 [Қазақша](README.kk.md) · [Русский](README.ru.md)
 
