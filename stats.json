@@ -5,253 +5,236 @@
     "md5": "a4f8335c7ba94419e0a2fb9a0ffe660d"
   },
   "origin": {
-    "lat": 43.238,
-    "lon": 76.9455
+    "lat": 51.1283,
+    "lon": 71.4304
   },
   "bbox": {
-    "south": 43.12,
-    "west": 76.72,
-    "north": 43.42,
-    "east": 77.13
+    "south": 51.02,
+    "west": 71.24,
+    "north": 51.28,
+    "east": 71.66
   },
   "city": {
-    "buildings": 183814,
-    "heightTag": 614,
-    "levelsTag": 14005,
-    "guessed": 169195,
-    "roadKm": 3936.5,
-    "serviceKm": 2743
+    "buildings": 50464,
+    "heightTag": 202,
+    "levelsTag": 20058,
+    "guessed": 30204,
+    "roadKm": 2184.9,
+    "serviceKm": 2380.6
   },
   "map": {
-    "buildings": 287236,
-    "heightTag": 668,
-    "levelsTag": 14705,
-    "guessed": 271863,
-    "roadKm": 6457.3,
-    "serviceKm": 3310.3
+    "buildings": 54636,
+    "heightTag": 202,
+    "levelsTag": 21129,
+    "guessed": 33305,
+    "roadKm": 2313,
+    "serviceKm": 2439
   },
   "addresses": {
     "buildingsWithHouseNumber": {
-      "map": 138459,
-      "city": 128968
+      "map": 40126,
+      "city": 37450
     },
-    "searchable": 134674,
-    "streets": 4918,
-    "streetsWithFormerNames": 772,
-    "streetsWithOtherNames": 115,
-    "namedBuildings": 2458,
-    "namedAreas": 816
+    "searchable": 30930,
+    "streets": 1721,
+    "streetsWithFormerNames": 73,
+    "streetsWithOtherNames": 95,
+    "namedBuildings": 1413,
+    "namedAreas": 631
   },
   "guess": {
-    "samples": 15290,
-    "exact": 9418,
-    "withinOneFloor": 12783,
-    "meanErrorFloors": 0.87,
+    "samples": 21287,
+    "exact": 16843,
+    "withinOneFloor": 18467,
+    "meanErrorFloors": 0.75,
     "table": {
       "*/0": 1,
       "*/1": 1,
       "*/2": 1,
       "*/3": 1,
-      "*/4": 2,
-      "*/5": 5,
+      "*/4": 1,
+      "*/5": 2,
       "*/6": 5,
       "*/7": 5,
-      "*/8": 3,
-      "flats": 5,
-      "flats/2": 5,
-      "flats/3": 5,
-      "flats/4": 5,
-      "flats/5": 6,
+      "*/8": 5,
+      "flats": 9,
+      "flats/3": 12,
+      "flats/4": 4,
+      "flats/5": 9,
       "flats/6": 5,
-      "flats/7": 5,
-      "flats/8": 8,
+      "flats/7": 9,
+      "flats/8": 12,
       "garage": 1,
-      "health": 3,
-      "health/7": 4,
-      "health/8": 3,
-      "house": 2,
-      "house/1": 1,
+      "garage/5": 1,
+      "garage/6": 1,
+      "garage/7": 1,
+      "health": 4,
+      "health/8": 4,
+      "house": 1,
       "house/2": 1,
-      "house/3": 2,
+      "house/3": 1,
       "house/4": 2,
       "house/5": 2,
-      "house/6": 4,
-      "house/7": 5,
+      "house/6": 2,
+      "house/7": 9,
       "industry": 1,
-      "industry/4": 1,
-      "industry/5": 1,
-      "industry/6": 1,
-      "industry/7": 1,
-      "industry/8": 2,
-      "office": 4,
-      "office/3": 3,
-      "office/4": 3,
-      "office/5": 4,
+      "office": 5,
+      "office/5": 5,
       "office/6": 4,
-      "office/7": 4,
-      "office/8": 5,
+      "office/7": 8,
+      "office/8": 4,
       "other": 1,
       "other/0": 1,
       "other/1": 1,
       "other/2": 1,
       "other/3": 1,
       "other/4": 1,
-      "other/5": 3,
-      "other/6": 4,
-      "other/7": 4,
+      "other/5": 1,
+      "other/6": 2,
+      "other/7": 3,
       "other/8": 2,
       "school": 3,
-      "school/5": 2,
-      "school/6": 3,
       "school/7": 2,
-      "school/8": 3,
+      "school/8": 4,
       "shop": 2,
+      "shop/0": 1,
+      "shop/1": 1,
       "shop/2": 1,
-      "shop/3": 2,
-      "shop/4": 2,
-      "shop/5": 2,
+      "shop/3": 1,
+      "shop/4": 1,
+      "shop/5": 3,
       "shop/6": 3,
       "shop/7": 3,
-      "shop/8": 2
+      "shop/8": 3
     }
   },
   "street": {
-    "tiles": 421,
-    "lifts": 9,
-    "metroStations": 12,
+    "tiles": 378,
+    "lifts": 0,
+    "metroStations": 0,
     "things": {
-      "crossing": 6332,
-      "poi": 5780,
-      "gate": 4852,
-      "tree": 3633,
-      "stair": 3400,
-      "bench": 3186,
-      "stop": 2248,
-      "barrier": 2025,
-      "bin": 1468,
-      "door": 1180,
-      "tower": 1073,
-      "atm": 851,
-      "signals": 841,
-      "bikes": 361,
-      "board": 324,
-      "dump": 292,
-      "entry": 266,
-      "lamp": 262,
-      "billboard": 253,
-      "pole": 209,
-      "bollard": 206,
-      "charger": 166,
-      "shelter": 153,
-      "sculpture": 150,
-      "picnic": 140,
-      "shopdoor": 133,
-      "parcel": 127,
-      "toilets": 119,
-      "memorial": 108,
-      "drink": 104,
-      "plaque": 104,
-      "view": 102,
-      "statue": 99,
-      "mural": 78,
-      "pylon": 67,
-      "conifer": 61,
-      "metro": 45,
-      "recycling": 42,
-      "chimney": 40,
-      "fitness": 32,
-      "hydrant": 30,
-      "swing": 27,
-      "table": 25,
-      "flag": 21,
-      "fountain": 19,
-      "play": 14,
-      "kiosk": 11,
-      "post": 6,
-      "slide": 4
+      "crossing": 5144,
+      "poi": 3692,
+      "gate": 2582,
+      "tree": 2045,
+      "barrier": 1398,
+      "tower": 1392,
+      "stop": 1110,
+      "signals": 864,
+      "bench": 696,
+      "atm": 350,
+      "lamp": 217,
+      "board": 192,
+      "pole": 143,
+      "conifer": 133,
+      "bin": 127,
+      "door": 105,
+      "bollard": 101,
+      "bikes": 85,
+      "dump": 84,
+      "entry": 74,
+      "stair": 71,
+      "shelter": 58,
+      "charger": 52,
+      "fountain": 49,
+      "kiosk": 42,
+      "statue": 41,
+      "recycling": 40,
+      "sculpture": 34,
+      "toilets": 20,
+      "chimney": 16,
+      "swing": 15,
+      "memorial": 13,
+      "billboard": 13,
+      "drink": 7,
+      "fitness": 6,
+      "parcel": 5,
+      "flag": 2,
+      "picnic": 2,
+      "hydrant": 2,
+      "shopdoor": 2,
+      "mural": 2,
+      "view": 1,
+      "play": 1
     }
   },
   "roadKmByClass": {
     "motorway": {
-      "map": 123.3,
-      "city": 1.2
+      "map": 8.5,
+      "city": 8.5
     },
     "trunk": {
-      "map": 3.9,
-      "city": 2.4
+      "map": 214.2,
+      "city": 209.9
     },
     "primary": {
-      "map": 378,
-      "city": 297.4
+      "map": 149.4,
+      "city": 149.4
     },
     "secondary": {
-      "map": 484.8,
-      "city": 384.7
+      "map": 333.9,
+      "city": 330.4
     },
     "tertiary": {
-      "map": 700.6,
-      "city": 558.2
+      "map": 321.5,
+      "city": 309.2
     },
     "street": {
-      "map": 4766.4,
-      "city": 2692.3
+      "map": 1285.2,
+      "city": 1177.2
     },
     "service": {
-      "map": 3310.3,
-      "city": 2743
+      "map": 2439,
+      "city": 2380.6
     },
     "pedestrian": {
-      "map": 9,
-      "city": 8.6
+      "map": 0.9,
+      "city": 0.9
     },
     "rail": {
-      "map": 62.6,
-      "city": 27.6
-    },
-    "aerialway": {
-      "map": 13.3,
-      "city": 12.4
+      "map": 165.9,
+      "city": 151.1
     },
     "river": {
-      "map": 417,
-      "city": 240.6
+      "map": 108.1,
+      "city": 98.3
     },
     "stream": {
-      "map": 285.8,
-      "city": 204.9
+      "map": 29.2,
+      "city": 24.3
     },
     "canal": {
-      "map": 53.6,
-      "city": 20.1
+      "map": 22.3,
+      "city": 20.9
     }
   },
   "areasKm2": {
-    "water": 7.76,
-    "park": 21.6,
-    "wood": 201.49,
-    "grass": 44.19,
-    "cemetery": 7.78
+    "water": 39.92,
+    "park": 8.31,
+    "wood": 147.6,
+    "grass": 22.43,
+    "cemetery": 3.15
   },
   "dropped": {
-    "broken": 2,
-    "tiny": 2,
-    "outlineOfRelation": 66
+    "broken": 0,
+    "tiny": 1,
+    "outlineOfRelation": 14
   },
   "bytes": {
     "browser": {
-      "buildings": 4203743,
-      "street": 4052712,
-      "ground": 511773,
-      "land": 204462,
-      "roads-main": 117746,
-      "roads-street": 279764,
-      "roads-service": 338174,
-      "addresses": 451467
+      "buildings": 923847,
+      "street": 1851090,
+      "ground": 197341,
+      "land": 46436,
+      "roads-main": 53905,
+      "roads-street": 67895,
+      "roads-service": 231186,
+      "addresses": 152898
     },
     "blender": {
-      "terrain": 2251968,
-      "lines": 1006466,
-      "areas": 3132417
+      "terrain": 805017,
+      "lines": 471206,
+      "areas": 1097318
     }
   }
 }

@@ -8,7 +8,7 @@
  * blender/import_almaty.py carries the same formulas; tests/projection.test.ts holds the
  * shared reference values.
  */
-export const ORIGIN = { lat: 43.238, lon: 76.9455 } as const;
+export const ORIGIN = { lat: 51.1283, lon: 71.4304 } as const;
 
 const A = 6378137;
 const F = 1 / 298.257223563;

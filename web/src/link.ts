@@ -55,7 +55,7 @@ export function readLink(hash: string): Link {
   // the yurt is a house on the map, and somebody lives in it
   if (/^#?[a-z][a-z\d-]+$/.test(hash) && !Object.values(link).some(Boolean)) [link.egg, link.house] = [hash.replace('#', ''), null];
   const [lat, lon, distance, heading, tilt] = numbers;
-  if (lat > 40 && lat < 46 && lon > 73 && lon < 81) {
+  if (lat > 49 && lat < 53 && lon > 69 && lon < 74) {
     const [x, y] = project(lon, lat);
     link.pose = { x, y, ...(distance ? { distance } : {}), ...(heading !== undefined ? { heading } : {}), ...(tilt !== undefined ? { tilt } : {}) };
   }
