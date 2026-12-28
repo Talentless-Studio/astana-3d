@@ -52,8 +52,8 @@ const doorOf = (h: Home, w: Wall, group: number): [number, number] => {
 
 /** Styles of balconies, see facing.ts; the tone of a balcony is (style + random) / 8. */
 export const BALCONY = { open: 0, sheet: 1, wood: 2, glass: 3, stone: 4 } as const;
-/** From Almaty KazSat-3 stands in the south-south-west, 206 degrees. */
-const DISH = (206 * Math.PI) / 180;
+/** From Astana KazSat-3 stands in the south-south-west, 196 degrees. */
+const DISH = (196 * Math.PI) / 180;
 
 export function furnish(homes: Home[], things: Thing[], names: Names[], named: Map<number, number>, ground: GroundData, to: Hangings): { signs: Sign[]; plates: number[] } {
   const signs: Sign[] = [];

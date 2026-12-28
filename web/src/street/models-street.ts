@@ -1,4 +1,4 @@
-/** What stands along the roads of Almaty: lamps, signals, stops, boards, gates, doors. */
+/** What stands along the roads of Astana: lamps, signals, stops, boards, gates, doors. */
 import { SPOT } from '../../../shared/street.ts';
 import type { Mold, Point, Tone } from './mold.ts';
 import { ball, beam, block, BOARD, CLEAR, CONCRETE, DARK, DIM, disc, face, GRANITE, IRON, lathe, LED, lid, type Made, model, OWN, poster, taper, tube, wall, WHITE, word, wordWide, ZINC } from './models-parts.ts';

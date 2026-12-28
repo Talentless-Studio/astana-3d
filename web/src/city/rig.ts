@@ -10,20 +10,20 @@ export interface Pose {
   y: number;
   /** metres from the point on the ground to the eye */
   distance: number;
-  /** degrees, clockwise from north; 180 looks at the mountains */
+  /** degrees, clockwise from north */
   heading: number;
   /** degrees below the horizon, 90 = straight down */
   tilt: number;
 }
 
 const RAD = Math.PI / 180;
-const LIMIT = { x: [-26000, 36000], y: [-27500, 30000], distance: [90, 42000], tilt: [3, 89] } as const;
+const LIMIT = { x: [-15000, 18000], y: [-14500, 19000], distance: [90, 30000], tilt: [3, 89] } as const;
 const clamp = (v: number, [lo, hi]: readonly [number, number]) => Math.min(Math.max(v, lo), hi);
 const turn = (from: number, to: number) => ((((to - from) % 360) + 540) % 360) - 180;
 
 export class Rig {
   readonly camera = new PerspectiveCamera(42, 1, 10, 90000);
-  pose: Pose = { x: 0, y: 0, distance: 5000, heading: 180, tilt: 14 };
+  pose: Pose = { x: 0, y: 0, distance: 5000, heading: 0, tilt: 14 };
   /** set on every touch, click or key */
   onInput = () => {};
   /** a short tap or click that is not the first half of a double one, in 0..1 of the canvas */
@@ -37,7 +37,7 @@ export class Rig {
   private keys = new Set<string>();
   private canvas: HTMLCanvasElement;
   private height: (x: number, y: number) => number;
-  private z = 800;
+  private z = 350;
 
   constructor(canvas: HTMLCanvasElement, height: (x: number, y: number) => number) {
     this.canvas = canvas;

@@ -473,21 +473,21 @@ export class Sound {
     const night = clamp(Math.min(Math.abs(e.hour - 1.5), Math.abs(e.hour - 25.5)) / 5);
     const city = clamp((1500 - e.high) / 450);
     const aloft = clamp(e.over / 60);
-    const [rain, snow, storm, fog] = ['rain', 'snow', 'storm', 'fog'].map((w) => Number(e.weather === w));
+    const [rain, snow, storm, buran, fog] = ['rain', 'snow', 'storm', 'buran', 'fog'].map((w) => Number(e.weather === w));
     const wet = rain || storm;
     const inside = e.how === 'drive' ? 0.45 : e.how === 'ride' ? 0.7 : 1;
 
     this.gust = clamp(this.gust + (r() - 0.5) * dt * 1.6 + (0.45 - this.gust) * dt * 0.12, 0.1, 1);
-    const wind = 0.014 + 0.05 * aloft + 0.07 * clamp((e.high - 1300) / 1500) + 0.16 * storm + 0.03 * snow;
+    const wind = 0.014 + 0.05 * aloft + 0.07 * clamp((e.high - 1300) / 1500) + 0.16 * storm + 0.24 * buran + 0.03 * snow;
     const rush = e.how === 'fly' ? (e.speed / 30) ** 2 * 0.16 : e.how === 'drive' ? (e.speed / 27) ** 2 * 0.1 : e.how === 'ski' ? (e.speed / 24) ** 2 * 0.15 : e.how === 'ride' ? 0.022 : 0;
     this.to(beds.wind.gain.gain, wind * (0.4 + 1.3 * this.gust) * inside + rush, 0.4);
     this.to(beds.wind.filter.frequency, 280 + 380 * this.gust + (e.how === 'fly' || e.how === 'ski' ? e.speed * 16 : 0), 0.4);
-    this.to(beds.hum.gain.gain, city * (0.026 + 0.04 * night) * (1 - 0.5 * aloft) * (1 - 0.3 * (snow + fog)) * inside, 0.8);
-    this.to(beds.leaves.gain.gain, e.leaves * 0.05 * (0.25 + 1.2 * this.gust) * (1 - aloft) * (1 + storm), 0.5);
+    this.to(beds.hum.gain.gain, city * (0.026 + 0.04 * night) * (1 - 0.5 * aloft) * (1 - 0.3 * (snow + buran + fog)) * inside, 0.8);
+    this.to(beds.leaves.gain.gain, e.leaves * 0.05 * (0.25 + 1.2 * this.gust) * (1 - aloft) * (1 + storm + buran), 0.5);
     this.to(beds.rain.gain.gain, wet * 0.1 * (1 + 0.4 * storm), 0.7);
     this.to(beds.drops.gain.gain, wet * (e.how === 'drive' || e.how === 'ride' ? 0.16 : 0.06), 0.7);
 
-    // ---- water runs down from the mountains beside every street
+    // ---- water runs in the ditches
     const flow = e.season === 'winter' ? 0 : clamp(1 - e.water / 11) ** 2 * (1 - aloft) * inside * (e.season === 'spring' ? 1.25 : 1);
     this.to(beds.water.gain.gain, flow * (0.17 + 0.08 * r()), 0.06);
     this.to(beds.ripple.gain.gain, flow * (0.05 + 0.075 * r()), 0.05);

@@ -27,15 +27,15 @@ for (const [file, thousands, point] of [['README.md', ',', '.'], ['README.ru.md'
   });
 }
 
-test('apples, stops of the tour, cable cars, stations and models', () => {
+test('eggs, stops of the tour and models', () => {
   const { notes, wonders, stops } = JSON.parse(read('public/data/notes.json'));
   const hidden = notes.length + wonders.length;
   const models = JSON.parse(read('public/data/landmarks.json')).length;
-  assert.equal(models, 17, 'the READMEs say seventeen');
+  assert.equal(models, 11, 'the READMEs say eleven');
   for (const [file, ...words] of [
-    ['README.md', `${hidden} easter eggs`, `all ${hidden}`, `${wonders.length} surprises`, `${notes.length} apples`, `tour of ${stops.length} places`, `${street.lifts} cable cars and chair lifts`, `its ${street.metroStations} stations`, 'Seventeen landmarks'],
-    ['README.ru.md', `${hidden} пасхалок`, `всем ${hidden}`, `${wonders.length} сюрпризов`, `${notes.length} апортов`, `по ${stops.length} местам`, `${street.lifts} канаток`, `${street.metroStations} станций`, 'У семнадцати мест'],
-    ['README.kk.md', `${hidden} құпия`, `${hidden} құпияның бәріне`, `${wonders.length} тосынсый`, `${notes.length} апорт`, `${stops.length} орынды`, `${street.lifts} аспалы жол`, `${street.metroStations} станция`, 'Он жеті орынның'],
+    ['README.md', `${hidden} easter eggs`, `all ${hidden}`, `${wonders.length} surprises`, `${notes.length} golden eggs`, `tour of ${stops.length} places`, 'Eleven landmarks'],
+    ['README.ru.md', `${hidden} пасхалок`, `всем ${hidden}`, `${wonders.length} сюрпризов`, `${notes.length} золотых яиц`, `по ${stops.length} местам`, 'У одиннадцати мест'],
+    ['README.kk.md', `${hidden} құпия`, `${hidden} құпияның бәріне`, `${wonders.length} тосынсый`, `${notes.length} алтын жұмыртқа`, `${stops.length} орынды`, 'Он бір орынның'],
     ['web/index.html', `${hidden} пасхалок`, `их ${hidden}.`],
     ['web/heads.ts', `${hidden} easter eggs`, `there are ${hidden}.`],
   ]) for (const w of words) assert.ok(read(file).includes(w), `${file}: ${w}`);
@@ -45,7 +45,7 @@ test('apples, stops of the tour, cable cars, stations and models', () => {
 test('README.md: how many addresses', () => assert.ok(read('README.md').includes(write(addresses.searchable, ',', '.'))));
 
 test('the description of the page', () => {
-  assert.ok(read('web/index.html').replaceAll('\u00a0', ' ').includes(`${write(city.buildings, ' ', ',')} зданий`));
+  assert.ok(read('web/index.html').replaceAll('\u00a0', ' ').includes(`${write(city.buildings, ' ', ',')} здания`));
   for (const text of [HEADS.en.description, HEADS.en.card]) assert.ok(text.includes(`${write(city.buildings, ',', '.')} buildings`), text);
   assert.ok(HEADS.kk.description.includes(`${write(city.buildings, ' ', ',')} ғимарат`));
 });

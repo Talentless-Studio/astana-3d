@@ -1,6 +1,6 @@
 /**
- * Aport apples with a note in each: they hang a metre over the pavement and wait for somebody
- * to come by. What has been read is an apple core.
+ * Golden eggs with a note in each: they hang a metre over the pavement and wait for somebody
+ * to come by. What has been read is an open shell.
  */
 import { BufferAttribute, DoubleSide, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute, Mesh, type PerspectiveCamera, type RawShaderMaterial, Vector4 } from 'three';
 import { CORE, shape, WHOLE } from '../city/apple.ts';
@@ -9,7 +9,7 @@ import type { Eggs, Note } from '../eggs.ts';
 import { STREET } from './glsl.ts';
 import { spot } from './walk.ts';
 
-/** Metres: half a metre of apple, its middle over the ground. */
+/** Metres: half a metre of egg, its middle over the ground. */
 const HIGH = 1.2;
 const VERTEX = /* glsl */ `
 in vec3 aPlace;
@@ -48,27 +48,30 @@ void main() {
   vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
   vec3 look = normalize(vPos - uEye);
   float round_ = atan(vIn.y, vIn.x) / 6.2831853, high = (vIn.z + 0.22) / 0.44;
-  vec4 broad = textureLod(uNoise, vec2(round_ * 2.0, high * 0.25), 0.0), fine = textureLod(uNoise, vec2(round_ * 9.0, high * 0.45 + 0.3), 0.0);
+  vec4 fine = textureLod(uNoise, vec2(round_ * 9.0, high * 0.45 + 0.3), 0.0);
   vec3 body;
-  float gloss = 0.0;
+  float gold = 0.0;
   if (vWhat < 0.5) {
-    // aport: red over a yellow ground, in strokes from the stalk down
-    vec3 ground = mix(vec3(0.60, 0.50, 0.10), vec3(0.42, 0.50, 0.10), smoothstep(0.55, 0.95, high));
-    float wash = smoothstep(0.18, 0.52, broad.z + 0.30 * smoothstep(0.1, 0.55, high) - 0.55 * smoothstep(0.90, 1.0, high) * step(length(vIn.xy), 0.13));
-    body = mix(ground, vec3(0.50, 0.022, 0.014), wash * (0.80 + 0.35 * fine.w));
-    body = mix(body, vec3(0.24, 0.004, 0.008), smoothstep(0.56, 0.74, fine.z) * wash * 0.8);
-    body = mix(body, vec3(0.70, 0.55, 0.30), smoothstep(0.80, 0.84, textureLod(uNoise, vec2(round_ * 14.0, high * 4.0), 0.0).w) * 0.5);
-    gloss = 1.0;
-  } else if (vWhat < 1.5) body = vec3(0.10, 0.055, 0.028);
-  else if (vWhat < 2.5) body = mix(vec3(0.10, 0.22, 0.035), vec3(0.20, 0.33, 0.07), smoothstep(0.012, 0.0, abs(vIn.y - 0.0)));
-  else body = mix(vec3(0.80, 0.70, 0.42), vec3(0.62, 0.42, 0.20), smoothstep(0.45, 0.75, fine.w));
+    // gold with a belt of blue enamel, and in it the horns of a ram, eight times around
+    vec2 f = vec2(fract(round_ * 8.0) - 0.5, (high - 0.42) / 0.36);
+    float px = max(fwidth(high) / 0.36, 0.004), edge = abs(abs(f.y) - 0.50) - 0.028;
+    f.x = abs(f.x);
+    float d = abs(length(f - vec2(0.20, 0.08)) - 0.15);
+    if (f.x > 0.20 && f.y < 0.08) d = length(f - vec2(0.20, -0.07));
+    vec2 stem = f - vec2(0.03, clamp(f.y, -0.38, 0.08));
+    d = min(min(d, length(stem)) - 0.045, edge);
+    gold = max(smoothstep(px, -px, d), smoothstep(0.50 - px, 0.50 + px, abs(f.y)));
+    body = mix(vec3(0.004, 0.17, 0.30), vec3(0.80, 0.43, 0.055) * (0.88 + 0.24 * fine.w), gold);
+  } else body = mix(vec3(0.82, 0.78, 0.68), vec3(0.66, 0.58, 0.44), smoothstep(0.45, 0.75, fine.w));
   float key = shadowAt(vPos, n) * cloudShade(vPos);
   vec3 lamps = lampsAt(vPos.xy * uWrap, 1.0);
-  vec3 colour = body * (daylight(n, 0.8, key, 0.95) + lamps);
-  if (gloss > 0.0) {
+  vec3 colour = body * (daylight(n, 0.8, key, 0.95) + lamps) * (1.0 - 0.45 * gold);
+  if (vWhat < 0.5) {
     vec3 up = reflect(look, n), half_ = normalize(uSun - look);
-    colour += skyColour(vec3(up.xy, abs(up.z) + 0.02)) * (0.035 + 0.5 * pow(1.0 - max(dot(-look, n), 0.0), 5.0)) * smoothstep(-0.35, 0.35, up.z);
-    colour += uSunLight * key * pow(max(dot(n, half_), 0.0), 120.0) * 0.55;
+    // metal gives back the sky in its own colour, enamel only at its edge
+    vec3 back = mix(vec3(0.035 + 0.5 * pow(1.0 - max(dot(-look, n), 0.0), 5.0)), vec3(0.95, 0.62, 0.20), gold);
+    colour += skyColour(vec3(up.xy, abs(up.z) + 0.02)) * back * mix(0.25 * gold, 1.0, smoothstep(-0.35, 0.35, up.z));
+    colour += uSunLight * key * pow(max(dot(n, half_), 0.0), 120.0) * mix(vec3(0.5), vec3(1.0, 0.7, 0.28), gold);
   }
   // it has a little light of its own, so that nobody walks past at night
   colour += body * (0.10 + 0.75 * uNight) * (vWhat < 0.5 ? 1.0 : 0.35);
@@ -82,7 +85,7 @@ interface Lot {
 }
 
 export interface Way {
-  /** of what one stands on there: the ice of Medeu is not where the map has the ground */
+  /** of what one stands on there; it is not always where the map has the ground */
   height: (x: number, y: number) => number;
   room: (x: number, y: number) => number;
   ready: (x: number, y: number) => boolean;
@@ -120,7 +123,7 @@ export class Apples {
     return this.eggs.written.notes;
   }
 
-  /** The apples that are left, the nearest first. */
+  /** The eggs that are left, the nearest first. */
   left(x: number, y: number, reach = Infinity): { note: Note; d: number }[] {
     return this.notes
       .filter((n) => !this.eggs.found.has(n.id))
@@ -129,7 +132,7 @@ export class Apples {
       .sort((a, b) => a.d - b.d);
   }
 
-  /** The apple that somebody has reached, eaten or not. */
+  /** The egg that somebody has reached, opened or not. */
   at(x: number, y: number, reach: number): Note | null {
     let best: Note | null = null;
     let least = reach;

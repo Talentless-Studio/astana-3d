@@ -7,17 +7,17 @@ const RAD = Math.PI / 180;
 const numbers = (l: Light) => Object.values(l).flat() as number[];
 
 test('the sun stands where the almanac says', () => {
-  // the longest and the shortest day: 90 - 43.24 ± 23.44 degrees at noon, and noon in Almaty is at 11:54
+  // the longest and the shortest day: 90 - 51.13 ± 23.44 degrees at noon, and noon in Astana is at 12:14
   const top = (day: number) => Math.max(...Array.from({ length: 241 }, (_, i) => Math.asin(sunAt(day, 10 + i / 60)[2]) / RAD));
-  assert.ok(Math.abs(top(172) - 70.2) < 0.4, `${top(172)}`);
-  assert.ok(Math.abs(top(355) - 23.3) < 0.4, `${top(355)}`);
+  assert.ok(Math.abs(top(172) - 62.3) < 0.4, `${top(172)}`);
+  assert.ok(Math.abs(top(355) - 15.4) < 0.4, `${top(355)}`);
   // in the morning it stands in the east, at noon in the south, in the evening in the west
   assert.ok(sunAt(172, 7)[0] > 0.6 && sunAt(172, 17)[0] < -0.6 && sunAt(80, 12)[1] < -0.6);
 });
 
-test('it goes down when people in Almaty expect it', () => {
-  // the almanac for 10 February, 16 April, 7 July and 15 October, time zone UTC+5 since March 2024
-  const hours = { winter: [17.1, 17.6], spring: [18.4, 18.8], summer: [19.4, 19.8], autumn: [17, 17.5] };
+test('it goes down when people in Astana expect it', () => {
+  // the almanac for 10 February, 18 May, 7 July and 25 September, time zone UTC+5 since March 2024
+  const hours = { winter: [17.2, 17.6], spring: [19.8, 20.2], summer: [20.3, 20.7], autumn: [17.9, 18.4] };
   for (const s of SEASONS) assert.ok(sunset(s) > hours[s][0] && sunset(s) < hours[s][1], `${s}: ${sunset(s)}`);
   for (const s of SEASONS) assert.ok(sunset(s, true) > 4 && sunset(s, true) < 8.2, `${s}: ${sunset(s, true)}`);
 });

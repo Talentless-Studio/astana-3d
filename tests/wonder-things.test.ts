@@ -7,11 +7,11 @@ import { type Solid, STUFF } from '../web/src/street/mold.ts';
 import { BLOCK } from '../web/src/street/plan.ts';
 import { Trail } from '../web/src/street/trail.ts';
 import { Treats } from '../web/src/street/treats.ts';
-import { lifted, PROPS, sayran, SWIM, WONDER_KINDS } from '../web/src/street/wonder-things.ts';
+import { lifted, PROPS, ishim, SWIM, WONDER_KINDS } from '../web/src/street/wonder-things.ts';
 import { blockAt } from './streets.ts';
 
 const NAMES = Object.keys(PROPS) as (keyof typeof PROPS)[];
-const SPOT = { x: -500, y: 900, z: 780, turn: 1.2 };
+const SPOT = { x: -500, y: 900, z: 350, turn: 1.2 };
 const triangles = (s: Solid) => s.index.length / 3;
 const span = (solids: Solid[], axis: number) => {
   const all = solids.flatMap((s) => [...s.place].filter((_, i) => i % 3 === axis));
@@ -61,18 +61,6 @@ test('at any second every part has a place', () => {
   }
 });
 
-test('the wire sparks no more than twice in any second', () => {
-  let before = 0;
-  const strokes: number[] = [];
-  for (let t = 0; t < 300; t += 1 / 120) {
-    const spark = PROPS.tram(SPOT, t, 0, 0).tram[7] % 1;
-    if (spark > before + 0.2) strokes.push(t);
-    before = spark;
-  }
-  assert.ok(strokes.length > 20);
-  strokes.forEach((t, i) => assert.ok(!strokes[i + 2] || strokes[i + 2] - t > 1, `at ${t}`));
-});
-
 test('what the saucer lifts stays in its light, over the ground and under the hatch', () => {
   for (let t = 0; t < 100; t += 0.5) {
     const { x, y, z } = lifted(SPOT, t);
@@ -100,13 +88,13 @@ function waterAt(x: number, y: number): number {
   return NaN;
 }
 
-test('the beast swims on the water of lake Sayran, and far enough from its shores', () => {
+test('the beast swims on the water of the Ishim, and far enough from its shores', () => {
   const trail = new Trail(SWIM, true);
   for (let s = 0; s < trail.long; s += 6) {
     const { x, y, turn } = trail.at(s);
     for (const [ahead, aside] of [[0, 0], [-9, 0], [3, 4], [3, -4], [-9, 4], [-9, -4], [15, 0]]) {
       const [px, py] = [x + Math.sin(turn) * ahead + Math.cos(turn) * aside, y + Math.cos(turn) * ahead - Math.sin(turn) * aside];
-      const off = sayran(px, py) - waterAt(px, py);
+      const off = ishim(px, py) - waterAt(px, py);
       assert.ok(Math.abs(off) < 0.09, `${off} m at ${Math.round(px)}, ${Math.round(py)}`);
     }
   }

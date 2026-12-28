@@ -1,4 +1,4 @@
-/** What stands in the yards and parks of Almaty: benches, bins, swings, tables, the place for the rubbish. */
+/** What stands in the yards and parks of Astana: benches, bins, swings, tables, the place for the rubbish. */
 import type { Mold, Point, Tone } from './mold.ts';
 import { beam, block, BOARD, CONCRETE, DARK, disc, face, GRANITE, IRON, lathe, lid, type Made, model, OWN, poster, taper, three, tube, wall, WHITE, wire, ZINC } from './models-parts.ts';
 import type { Kind } from './things.ts';

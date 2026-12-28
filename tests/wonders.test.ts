@@ -6,7 +6,6 @@ import { groundAt } from '../web/src/city/ground.ts';
 import { suits, type Written } from '../web/src/eggs.ts';
 import { ROOFS, ROOF_STEP } from '../web/src/street/block.ts';
 import type { Hands } from '../web/src/street/hands.ts';
-import type { Lifts } from '../web/src/street/lifts.ts';
 import { BLOCK } from '../web/src/street/plan.ts';
 import { Pacer, Trail } from '../web/src/street/trail.ts';
 import type { Treats } from '../web/src/street/treats.ts';
@@ -89,9 +88,9 @@ test('there is somebody for every text', () => {
 });
 
 test('nobody walks through a wall, nobody jumps, and everybody stays on the ground', () => {
-  const least: Record<string, number> = { saiga: 0.3, golden: 0.3, aldar: 0.25, black: 0.3, caravan: 0.4, bars: 0.2, apa: 0.3, cosmonaut: 0.3, yeti: 0.5 };
+  const least: Record<string, number> = { saiga: 0.3, golden: 0.3, caravan: 0.4, bars: 0.2, apa: 0.3, cosmonaut: 0.3 };
   for (const [id, a] of cast()) {
-    if (id === 'ram' || id === 'salute') continue;
+    if (id === 'salute') continue;
     let was = { ...a.at };
     // the first step takes them to where they are
     a.step?.(1 / 30, nobody, false);
@@ -101,7 +100,6 @@ test('nobody walks through a wall, nobody jumps, and everybody stays on the grou
       assert.ok([x, y, z, turn].every(Number.isFinite), `${id} is nowhere`);
       assert.ok(Math.hypot(x - was.x, y - was.y) < 0.55, `${id} jumps after ${t.toFixed(1)} s`);
       was = { x, y, z, turn };
-      if (id === 'aldar') assert.ok(land.room(a.also!.x, a.also!.y) >= 0.4, `the donkey runs into something at ${a.also!.x.toFixed(1)}, ${a.also!.y.toFixed(1)}`);
       if (id in least) {
         assert.ok(land.room(x, y) >= least[id], `${id} has ${land.room(x, y).toFixed(2)} m at ${x.toFixed(1)}, ${y.toFixed(1)}`);
         assert.ok(Math.abs(z - land.height(x, y)) < 0.05, `${id} does not touch the ground`);
@@ -112,7 +110,7 @@ test('nobody walks through a wall, nobody jumps, and everybody stays on the grou
 });
 
 test('they begin where somebody who has just come will meet them', () => {
-  const at: Record<string, [number, number]> = { tram: [-300, 893], saiga: [-150, 2660], black: [330, 940], monster: [-6322, 440], caravan: [-6233, 10880] };
+  const at: Record<string, [number, number]> = { saiga: [-720, 190], monster: [-470, 3340], caravan: [4023, -1010] };
   for (const [id, [x, y]] of Object.entries(at)) {
     const a = cast().get(id)!;
     const eye = eyeAt(x, y);
@@ -121,28 +119,6 @@ test('they begin where somebody who has just come will meet them', () => {
     live(a, 40, eye, () => (least = Math.min(least, far(a.at, eye))));
     assert.ok(least < a.reach, `${id} never comes nearer than ${least.toFixed(0)} m`);
   }
-});
-
-test('nobody catches the man in black', () => {
-  const a = cast().get('black')!;
-  const eye = eyeAt(330, 940, 0);
-  a.wake!(eye);
-  let least = Infinity;
-  for (let t = 0; t < 60; t += 1 / 30) {
-    a.step!(1 / 30, eye, false);
-    const d = far(a.at, eye);
-    least = Math.min(least, d);
-    // five metres a second: that is running
-    [eye.x, eye.y] = [eye.x + ((a.at.x - eye.x) / d) * (5 / 30), eye.y + ((a.at.y - eye.y) / d) * (5 / 30)];
-    if (Math.abs(a.at.y - 591) < 3 || Math.abs(a.at.y - 1512) < 3) break;
-  }
-  assert.ok(least > 5, `${least.toFixed(1)} m`);
-  // the alley ends, and he is there again for the next one who comes
-  live(a, 400, nobody);
-  a.wake!(eyeAt(330, 940, 0));
-  const was = { ...a.at };
-  live(a, 10, nobody);
-  assert.ok(far(a.at, was) > 8, 'he has stopped for good');
 });
 
 test('the winged horse comes down once in every round, in a free place, and stands there', () => {
@@ -182,23 +158,9 @@ test('the grandmother feeds whoever is near, and not all the time', () => {
   assert.equal(fed.length, 2);
 });
 
-test('the ram takes a cabin of its own to be shown, and gives it back', () => {
-  const rope = { names: { ru: 'Кок-Тобе', kk: '', en: '' }, length: 1000, gap: 100 };
-  const lifts = { ropes: [rope], taken: null, where: (_: object, i: number) => i * 100 } as unknown as Lifts;
-  const a = engage(wonders.filter((w) => w.id === 'ram'), land, lifts, () => treats).get('ram')!;
-  // only what cabinAt() asks for
-  Object.assign(rope, { points: [0, 0, 0, 1000], supports: [], at: () => ({ x: 0, y: 0, z: 0, heading: 0 }) });
-  try {
-    a.step!(0, nobody, true);
-  } catch {}
-  assert.ok(lifts.taken, 'it walks');
-  a.rest!();
-  assert.equal(lifts.taken, null, 'the cabin is lost for everybody else');
-});
-
 test('they are there at their time and not at another one', () => {
   const at = (id: string, hour: number, season: 'summer' | 'winter') => suits(wonders.find((w) => w.id === id)!.when, { hour, season, weather: 'clear' });
-  assert.ok(at('tram', 23, 'summer') && !at('tram', 12, 'summer'));
+  assert.ok(at('golden', 23, 'summer') && !at('golden', 12, 'summer'));
   assert.ok(at('apa', 12, 'winter') && !at('apa', 23, 'winter'));
 });
 
@@ -231,7 +193,7 @@ test('nobody looks through a house', () => {
   assert.ok(w.at.x > 3 && w.at.x < 7.1, `${w.at.x}`);
 });
 
-test('what cannot be seen has not been found: the beast under the water, the ram without a cabin', () => {
+test('what cannot be seen has not been found: the beast under the water', () => {
   const all = cast();
   const beast = all.get('monster')!;
   const eye = eyeAt(beast.at.x + 20, beast.at.y);
@@ -239,7 +201,4 @@ test('what cannot be seen has not been found: the beast under the water, the ram
   live(beast, 86, eye, () => (beast.there!() ? up++ : below++));
   // two rounds of 43 seconds, 9 of them under the water
   assert.ok(up / 30 > 55 && below / 30 > 12, `${up / 30} s up, ${below / 30} s below`);
-  const ram = all.get('ram')!;
-  ram.step!(0.1, nobody, false);
-  assert.equal(ram.there!(), false);
 });

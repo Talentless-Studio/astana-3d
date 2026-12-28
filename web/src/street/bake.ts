@@ -179,7 +179,7 @@ vec4 at(vec2 uv) {
     return vec4(vec3(tone) * (1.0 - 0.35 * crack), 0.5 + 0.30 * fine - 0.4 * crack);
   }
   if (layer == int(SHELL)) {
-    // blocks of shell limestone from the Caspian shore: half of old Almaty is faced with it
+    // blocks of shell limestone from the Caspian shore: half of the city is faced with it
     vec2 b = rows(uv, vec2(4.0, 8.0), 0.5, 6.0);
     float edge = smoothstep(0.008, 0.030, b.x);
     vec3 c = cells(uv * vec2(1.0, 1.0), 58.0, 57.0);

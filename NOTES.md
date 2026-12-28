@@ -1,5 +1,20 @@
 # Notes
 
+## Astana
+
+The rest of this file is the log of almaty-3d as it was when this city left it (2026-12-28). It explains the engine and stays word for word: whatever it says about places is about Almaty.
+
+- **Ground.** The plain falls a metre in a kilometre and the radar sees roofs, so the elevation of the city was mostly houses. `calm` in `builder/terrain.ts` smooths over half a kilometre. After a change there every landmark that brings its own ground has to be looked at again.
+- **Data.** 50,464 buildings; 40 % have floors in OpenStreetMap (Almaty: 8 %), so the guess is asked less and is right more often. No cable cars, ski runs or metro: `rides.json` is empty and the page hides those lists by itself. The code for them stays, for the merges.
+- **Banks.** `aged` in `web/src/street/block.ts` runs from 0 on the left bank to 1 in the old centre (y > 3500): it scales trees and how thick the green is.
+- **Buran.** A weather of its own in `web/src/city/light.ts`: snow that flies sideways and air in which the next house is gone. From above the same density hides the whole city, so `City.light` thins it for the map (`veil`).
+- **Less motion.** Almaty hid snow from everybody who has asked their system for less motion. Here it hangs still in the air: a blizzard without snow is only fog. Rain stays left out.
+- **Eggs.** Notes hang in golden eggs with a blue belt (the egg of Samruk in the legend behind Baiterek), surprises in blue ones. In the code they are still `apples`, `#apples` hangs them over the map.
+- **Texts.** 28 notes, 12 stops, 11 surprises, each claim with its page and the sentence. Weak ones, to look at first when somebody complains: `sea-with-salt` (one source), `fish-bridge` (sources differ on the number of petals), `long-rink` (only in winter), `warm-stop` (news of 2015), `which-chupa-chups` (its place is approximate). No native speaker has read the Kazakh yet.
+- **Names.** Streets are renamed often here; the search takes former names from `old_name`. The main mosque appears under both its names.
+
+## The log of almaty-3d
+
 Working log: decisions, findings, traps. Newest at the bottom.
 
 ## 2026-12-27
@@ -65,7 +80,7 @@ Working log: decisions, findings, traps. Newest at the bottom.
 - `#...` of a shared link plus a second is a key of a film: `scripts/record.ts`. `?shot=` puts the page into this mode (no interface, finer trees and shadows, all data loaded before the first frame); `scripts/record.ts` then draws frame by frame. At 1080 x 1920 with `--over 2` it makes 6 to 8 frames a second on a quiet Mac and 1.6 on a busy one.
 - `scripts/record.ts house.mp4 --find "address"` asks the page itself (`scripts/answer.ts`): it chooses the answer like a visitor, reads the way of the camera from the link that the page writes, and takes the plate and the line about OpenStreetMap as pictures without a background. ffmpeg lays them over the film. The plate begins 190 pixels from the top, because TikTok and Instagram draw over the first 150.
 - A film that shows the interface as well is made of two layers. The city: `?shot=` mode, every frame the mean of many pictures taken while a shutter is open (`readPixels`, averaged in linear light, each picture shifted by a part of a pixel), so a flight of 0.9 s has motion blur. The interface: the ordinary page at 540 x 960 with a transparent background (`Emulation.setDefaultBackgroundColorOverride`), typed into through `Input.insertText`, its transitions paused and set to the second of the frame (`document.getAnimations()`). The script belongs to the film that needed it, not to this repository; `Tab.send` in `scripts/tab.ts` is there for such things.
-- `docs/blender.jpg` comes from `blender/night.py`, the other pictures in `docs/` are stills of the page.
+- The pictures in `docs/` are stills of the page.
 
 ## 2026-12-28: the streets
 
@@ -157,7 +172,7 @@ Working log: decisions, findings, traps. Newest at the bottom.
 ### Films in the streets
 
 - A key with `walk` or `fly` is in the streets, its third number is the height of the eye (`shot.ts`). Every key loads its blocks before the film starts, the page draws at the time of the film: cars, people and cable cars go on from frame to frame and not with the clock of the computer.
-- `docs/street.jpg`, `docs/life.jpg`, `docs/night.jpg`, `docs/phone.jpg` and `public/og.jpg` are made this way or are pictures of the page.
+- `docs/night.jpg` and `public/og.jpg` are pictures of the page.
 - `public/og.jpg`, `og-en.jpg` and `og-kk.jpg` are the page itself, 800 x 420 at a density of 1.5: all apples over the map, then `app.rig.set({ x: 2500, y: -200, distance: 5600, heading: 178, tilt: 18 })`, no buttons, larger letters, other words in the plate. The number of what is hidden is in all three.
 
 ### Traps

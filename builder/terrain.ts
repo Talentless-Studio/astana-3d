@@ -107,11 +107,12 @@ export async function loadTerrain(cache: string, { west, south, step, cols, rows
 
 /**
  * The radar data underneath sees roofs and trees, so a flat street comes out as 3-5 m waves.
- * Where the ground is flat (under 6 degrees over 300 m) it is smoothed; on slopes steeper than
- * 14 degrees it is left alone; in between the two are mixed.
+ * Astana stands on a plain that falls a metre in a kilometre: whatever is steeper than that and
+ * smaller than a district is a roof. Where the ground is flat (under 3 degrees over 300 m) it is
+ * smoothed over half a kilometre; on slopes steeper than 8 degrees it is left alone; in between the two are mixed.
  */
 function calm(z: Float32Array, cols: number, rows: number, step: number): Float32Array {
-  const smooth = blur(z, cols, rows, 90 / step);
+  const smooth = blur(z, cols, rows, 480 / step);
   const wide = blur(z, cols, rows, 150 / step);
   const out = new Float32Array(z.length);
   const reach = Math.round(150 / step);
@@ -125,7 +126,7 @@ function calm(z: Float32Array, cols: number, rows: number, step: number): Float3
       const gx = (wide[j * cols + r] - wide[j * cols + l]) / ((r - l) * step);
       const gy = (wide[u * cols + i] - wide[d * cols + i]) / ((u - d) * step);
       const slope = (Math.atan(Math.hypot(gx, gy)) * 180) / Math.PI;
-      const t = Math.min(Math.max((slope - 6) / 8, 0), 1);
+      const t = Math.min(Math.max((slope - 3) / 5, 0), 1);
       const mix = t * t * (3 - 2 * t);
       out[k] = smooth[k] * (1 - mix) + z[k] * mix;
     }

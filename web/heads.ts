@@ -5,20 +5,20 @@
  */
 import { TEXT } from './src/ui/text.ts';
 
-export const SITE = 'https://almaty.talentless.studio/';
+export const SITE = 'https://astana.talentless.studio/';
 
 export const HEADS = {
   en: {
-    title: 'Almaty in 3D: find a house and step outside',
-    description: 'All of Almaty, Kazakhstan, in 3D in your browser: 183,814 buildings, mountains and streets you can walk. Find a house by its address, step outside and look for 114 easter eggs. Built from OpenStreetMap data.',
+    title: 'Astana in 3D: find a house and step outside',
+    description: 'All of Astana, Kazakhstan, in 3D in your browser: 50,464 buildings and streets you can walk. Find a house by its address, step outside, raise a blizzard and look for 39 easter eggs. Built from OpenStreetMap data.',
     /** og:description, the small print of the card */
-    card: 'Type an address and the camera flies to that house. Then walk, drive or take off as an eagle and look for the easter eggs, there are 114. 183,814 buildings from OpenStreetMap data.',
+    card: 'Type an address and the camera flies to that house. Then walk, drive or take off as an eagle and look for the easter eggs, there are 39. 50,464 buildings from OpenStreetMap data.',
   },
   // the title that the page gives itself and sentences of README.kk.md, word for word (tests/heads.test.ts)
   kk: {
-    title: 'Алматы 3D-де: үйіңді тап',
-    description: 'Бүкіл Алматы 1:1 масштабта, браузердің ішінде: қала аумағындағы 183 814 ғимарат, көшелер және артындағы таулар. Бәрі OpenStreetMap дерегінен жиналған. Қалада 114 құпия жасырылған.',
-    card: 'Үйіңді жоғарыдан тауып, есігінің алдына түсесің де, қаланы аралап кетесің. Рөлге отыруға немесе бүркіт болып ұшуға да болады. Қалада 114 құпия жасырылған.',
+    title: 'Астана 3D-де: үйіңді тап',
+    description: 'Бүкіл Астана 1:1 масштабта, браузердің ішінде: қала аумағындағы 50 464 ғимарат, көшелер және айналасындағы дала. Бәрі OpenStreetMap дерегінен жиналған. Қалада 39 құпия жасырылған.',
+    card: 'Үйіңді жоғарыдан тауып, есігінің алдына түсесің де, қаланы аралап кетесің. Рөлге отыруға немесе бүркіт болып ұшуға да болады. Қалада 39 құпия жасырылған.',
   },
 };
 export type Abroad = keyof typeof HEADS;

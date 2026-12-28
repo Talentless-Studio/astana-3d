@@ -1,11 +1,11 @@
 {
-  "name": "almaty-3d",
+  "name": "astana-3d",
   "version": "0.1.0",
   "private": true,
-  "description": "A 3D map of Almaty that runs in a browser, built from OpenStreetMap",
+  "description": "A 3D map of Astana that runs in a browser, built from OpenStreetMap",
   "license": "MIT",
-  "homepage": "https://almaty.talentless.studio/",
-  "repository": "github:Talentless-Studio/almaty-3d",
+  "homepage": "https://astana.talentless.studio/",
+  "repository": "github:Talentless-Studio/astana-3d",
   "type": "module",
   "engines": {
     "node": ">=24"

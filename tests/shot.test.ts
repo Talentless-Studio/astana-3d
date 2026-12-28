@@ -2,15 +2,15 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { curve, path, readShot, runs } from '../web/src/shot.ts';
 
-const flat = () => 800;
+const flat = () => 350;
 
 test('keys are links with seconds', () => {
-  const keys = readShot('43.238,76.9455,7000,176,13@0;43.238,76.9455,400,180,20,w755386747@5;43.238,76.9455,400,180,20,day,smog@8');
+  const keys = readShot('51.1283,71.4304,7000,176,13@0;51.1283,71.4304,400,180,20,w755386747@5;51.1283,71.4304,400,180,20,day,smog@8');
   assert.deepEqual(keys.map((k) => [k.time, k.pose.distance, k.house, k.day, k.smog]), [[0, 7000, null, false, false], [5, 400, 755386747, false, false], [8, 400, null, true, true]]);
 });
 
 test('a key in the street says how high the eye is and how far it looks up', () => {
-  const keys = readShot('43.238,76.9455,7000,176,13@0;43.2433,76.9575,2,100,-4,walk,t16,summer@4;43.2436,76.9575,2,90,0,walk@9;43.24,76.95,90,180,-20,fly@12;43.24,76.95@16');
+  const keys = readShot('51.1283,71.4304,7000,176,13@0;51.1336,71.4424,2,100,-4,walk,t16,summer@4;51.1339,71.4424,2,90,0,walk@9;51.13,71.435,90,180,-20,fly@12;51.13,71.435@16');
   assert.deepEqual(keys.map((k) => k.way), [null, 'walk', 'walk', 'fly', null]);
   assert.deepEqual(keys.slice(1, 4).map(({ pose: { distance, heading, tilt } }) => [distance, heading, tilt]), [[2, 100, -4], [2, 90, 0], [90, 180, -20]]);
   // back on the map two metres are no distance to look from
@@ -30,7 +30,7 @@ test('the curve passes through its points and never swings past them', () => {
 });
 
 test('the camera arrives where the keys say', () => {
-  const keys = readShot('43.2246,76.9492,7000,350,13@0;43.25797,76.94668,330,10,15@4;43.25,76.95,2000,30,30@7');
+  const keys = readShot('51.1149,71.4341,7000,350,13@0;51.14827,71.43158,330,10,15@4;51.14,71.435,2000,30,30@7');
   const at = path(keys, flat);
   for (const { time, pose } of keys) {
     const p = at(time);
@@ -41,7 +41,7 @@ test('the camera arrives where the keys say', () => {
 });
 
 test('from 350° to 10° the camera turns 20°, not 340°', () => {
-  const at = path(readShot('43.238,76.9455,1000,350,20@0;43.238,76.9455,1000,10,20@2'), flat);
+  const at = path(readShot('51.1283,71.4304,1000,350,20@0;51.1283,71.4304,1000,10,20@2'), flat);
   for (let t = 0; t <= 2; t += 0.1) {
     const { heading } = at(t);
     assert.ok(heading >= 350 || heading <= 10, `${heading}`);
@@ -49,7 +49,7 @@ test('from 350° to 10° the camera turns 20°, not 340°', () => {
 });
 
 test('no jumps between neighbouring frames', () => {
-  const at = path(readShot('43.2246,76.9492,7000,176,13@0;43.25797,76.94668,330,180,15@4;43.25797,76.94668,330,200,15@6;43.2,76.9,9000,180,10@10'), flat);
+  const at = path(readShot('51.1149,71.4341,7000,176,13@0;51.14827,71.43158,330,180,15@4;51.14827,71.43158,330,200,15@6;51.09,71.38,9000,180,10@10'), flat);
   let before = at(0);
   for (let t = 1 / 60; t <= 10; t += 1 / 60) {
     const now = at(t);

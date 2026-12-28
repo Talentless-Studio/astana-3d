@@ -31,7 +31,7 @@ export const ROAD_CLASSES: LineClass[] = ['motorway', 'trunk', 'primary', 'secon
 export const AREA_CLASSES = ['water', 'park', 'wood', 'grass', 'cemetery'] as const;
 export type AreaClass = (typeof AREA_CLASSES)[number];
 
-/** Puddles that come and go are left out. One that has a name is a lake that is let down for the winter, like Sayran: it is drawn full. */
+/** Puddles that come and go are left out. One that has a name is a lake that is let down for the winter: it is drawn full. */
 export const dry = (tags: Tags): boolean => tags.intermittent === 'yes' && !tags.name;
 
 export function areaClass(tags: Tags): AreaClass | null {

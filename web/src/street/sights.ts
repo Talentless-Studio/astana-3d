@@ -1,6 +1,6 @@
 /**
  * Where no tree may grow: between somebody who looks at a landmark and the landmark. The map knows few
- * trees by name, most of them are ours, so nobody in Almaty misses the ones that are not planted here.
+ * trees by name, most of them are ours, so nobody in Astana misses the ones that are not planted here.
  */
 export interface Sight {
   x: number;
@@ -15,6 +15,7 @@ export interface Sight {
 }
 
 interface Mark {
+  id?: string;
   x: number;
   y: number;
   heading: number;
@@ -47,11 +48,18 @@ export function standOf(m: Mark): { x: number; y: number; heading: number; pitch
   return { x: m.x - Math.sin(m.heading * RAD) * far, y: m.y - Math.cos(m.heading * RAD) * far, heading: m.heading, pitch: Math.min(Math.atan2(m.height * 0.42, far) / RAD, 28) };
 }
 
+/** Landmarks that stand on a mound of their own: the grass there is a part of the model, half the side of the square in metres. Trees of the map would grow through it. */
+const MOUNDS: Record<string, number> = { peace_palace: 100, khan_shatyr: 105 };
+
 export function sightsOf(marks: Mark[], stops: Stop[]): Sight[] {
   const all = marks.map((m) => {
     const { x, y } = standOf(m);
     return towards(x, y, m);
   });
+  for (const { id = '', x, y } of marks) {
+    const half = MOUNDS[id];
+    if (half) all.push({ x, y: y - half, dx: 0, dy: 1, long: 2 * half, near: half, far: half });
+  }
   for (const { x, y, heading, clear } of stops) {
     const [dx, dy] = [Math.sin(heading * RAD), Math.cos(heading * RAD)];
     if (clear) all.push({ x, y, dx, dy, long: clear[0], near: 6, far: clear[1] });

@@ -44,6 +44,8 @@ const TYPE_OF: Record<string, Type> = {
   apartments: 'flats', dormitory: 'flats',
   retail: 'shop', supermarket: 'shop', kiosk: 'shop', commercial: 'shop',
   office: 'office', hotel: 'office', government: 'office', civic: 'office', public: 'office',
+  // as large and as new as offices, and nothing like the small sheds that make up most of "other"
+  stadium: 'office', museum: 'office', theatre: 'office', sports_centre: 'office', sports_hall: 'office', train_station: 'office',
   industrial: 'industry', warehouse: 'industry', hangar: 'industry', storage_tank: 'industry', service: 'industry', greenhouse: 'industry',
   school: 'school', kindergarten: 'school', university: 'school', college: 'school',
   hospital: 'health', clinic: 'health',

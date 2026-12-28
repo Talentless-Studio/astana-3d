@@ -10,14 +10,14 @@ import { suits, type Wonder } from '../eggs.ts';
 import { BEASTS, Beasts } from './beasts.ts';
 import { PERSON } from './folk.ts';
 import { type Guest, GUESTS } from './folk-guests.ts';
-import { cabinAt, FLOOR, KOK_TOBE, type Lifts, type Rope } from './lifts.ts';
+import type { Lifts } from './lifts.ts';
 import type { Shadows } from './shadows.ts';
 import { Things } from './things.ts';
 import { Pacer, Trail } from './trail.ts';
 import { Treats } from './treats.ts';
 import { turned } from './walk.ts';
 import type { Sight } from './watch.ts';
-import { lifted, PROPS, sayran, type Spot, SWIM, WONDER_KINDS } from './wonder-things.ts';
+import { ishim, lifted, PROPS, type Spot, SWIM, WONDER_KINDS } from './wonder-things.ts';
 
 const RAD = Math.PI / 180;
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(Math.max(v, lo), hi);
@@ -86,36 +86,11 @@ const ring = (x: number, y: number, wide: number, tall = wide, n = 20) => Array.
 
 // ------------------------------------------------------------ who they are
 
-/** The last tram went along Shevchenko street. Where the rails end it is gone, and comes back. */
-const LINE = [467, 969, 188, 942, 118, 935, 48, 927, -92, 913, -239, 900, -809, 847, -943, 835];
-function tram({ height }: Land): Actor {
-  const trail = new Trail(LINE);
-  const it = new Pacer(trail, 7.2, 3, trail.long * 0.4);
-  const at = { x: it.x, y: it.y, z: 0, turn: it.turn };
-  return {
-    at, goes: true, reach: 45, range: 900,
-    sight: { middle: 1.9, from: 20, far: 14.5, high: 2.2, sway: 8, least: 5, wide: 12 },
-    wake(eye) {
-      const { s } = trail.beside(eye.x, eye.y);
-      const way = s > trail.long / 2 ? 1 : -1;
-      it.from(clamp(s - way * 170, 1, trail.long - 1), way);
-    },
-    step(dt) {
-      it.step(dt);
-      Object.assign(at, { x: it.x, y: it.y, z: height(it.x, it.y), turn: it.turn });
-    },
-    there: () => Math.min(it.s, trail.long - it.s) > 14,
-    draw(to, t, eye) {
-      const much = clamp(Math.min(it.s, trail.long - it.s) / 40);
-      Object.assign(to.props, PROPS.tram(at, t, it.gone, clamp(1.2 - far(at, eye) / 50), much * much * (3 - 2 * much)));
-    },
-  };
-}
-
+/** Along the great boulevard, from Khan Shatyr towards Baiterek and back. */
 function saiga(land: Land): Actor {
   const { height } = land;
   const room = between(land);
-  const trail = new Trail([8, 2674, -390, 2633]);
+  const trail = new Trail([-900, 224, -527, 152]);
   const it = new Pacer(trail, 9, 2.5, 60);
   const at = { x: it.x, y: it.y, z: 0, turn: it.turn };
   return {
@@ -134,11 +109,11 @@ function saiga(land: Land): Actor {
   };
 }
 
-/** One of the two that take turns on the column. */
+/** Goes round and round in front of the National Museum, where the finds from the kurgans lie. */
 function golden(land: Land): Actor {
   const { height } = land;
   const room = between(land);
-  const it = new Pacer(new Trail(ring(-7, 62, 27), true), 0.85, 0, 60);
+  const it = new Pacer(new Trail(ring(2660, -1177, 22), true), 0.85, 0, 60);
   const at = { x: it.x, y: it.y, z: 0, turn: it.turn };
   return {
     at, goes: true, reach: 20, range: 300,
@@ -151,57 +126,17 @@ function golden(land: Land): Actor {
   };
 }
 
-/** Rides along with whoever takes the cable car to Kok-Tobe. To be shown it gets a cabin of its own. */
-function ram(_: Land, lifts: Lifts | null): Actor {
-  const rope: Rope | undefined = lifts?.ropes.find((r) => KOK_TOBE.test(r.names.ru));
-  const at = { x: 1098, y: 483, z: 900, turn: 0 };
-  let lent = false;
-  const sit = () => {
-    const taken = lifts?.taken;
-    if (!rope || taken?.rope !== rope) return false;
-    const { x, y, z, heading } = cabinAt(rope, lifts!.where(rope, taken.cabin));
-    // on the bench at the back, its nose out of the window
-    const h = heading * RAD;
-    Object.assign(at, { x: x - Math.sin(h) * 0.93, y: y - Math.cos(h) * 0.93, z: z - FLOOR + 0.45, turn: h + Math.PI / 2 });
-    return true;
-  };
-  return {
-    at, goes: true, reach: 3, range: 1e9,
-    sight: { middle: 0.7, from: 64, far: 4, high: 1.25, sway: 20, least: 2 },
-    rest() {
-      if (lent && lifts) lifts.taken = null;
-      lent = false;
-    },
-    step(_dt, _eye, shown) {
-      if (shown && rope && lifts && !lifts.taken) {
-        // the one that goes up and has the whole city behind it
-        const loop = 2 * rope.length;
-        const count = Math.round(loop / rope.gap);
-        const place = (i: number) => Math.abs(lifts.where(rope, i) - rope.length * 0.42);
-        const cabin = Array.from({ length: count }, (_x, i) => i).reduce((a, b) => (place(b) < place(a) ? b : a));
-        lifts.taken = { rope, cabin };
-        lent = true;
-      } else if (!shown) this.rest!();
-      sit();
-    },
-    there: sit,
-    draw(to, t) {
-      if (sit()) beast(to, 'ram', { ...at, turn: at.turn + 0.12 * Math.sin(t * 0.4) }, 0, 0, 0, 0.5);
-    },
-  };
-}
-
 function yurt({ height }: Land): Actor {
-  const at = { x: 2468, y: -742, z: height(2468, -742), turn: 0 };
+  const at = { x: -969, y: -2462, z: height(-969, -2462), turn: 0 };
   // its door is open to the north-east, with light inside
   return { at, reach: 24, range: 200, sight: { middle: 2.1, from: 34, far: 14, high: 1.9, sway: 14, least: 8.5, wide: 9 }, step: () => void (at.z = height(at.x, at.y)), draw() {} };
 }
 
-/** Round and round over the Square, and once in every round down on it, on its hind legs. */
+/** Round and round over the square of the Kazakh Country, and once in every round down on it, on its hind legs. */
 function tulpar({ height }: Land): Actor {
-  const trail = new Trail(ring(2, 16, 46, 32, 40), true);
+  const trail = new Trail(ring(2846, -559, 46, 32, 40), true);
   const { long } = trail;
-  const at = { x: 2, y: 48, z: 0, turn: 0 };
+  const at = { x: 2846, y: -527, z: 0, turn: 0 };
   /** metres along the ring to where nothing stands in its way, seconds that it stays there */
   const [HERE, STAY] = [16, 6.5];
   let [s, gone, speed, time, pose, stood, led] = [HERE + 60, 0, 11, 0, 0, 0, false];
@@ -233,16 +168,16 @@ function tulpar({ height }: Land): Actor {
   };
 }
 
-/** Whoever comes near is fed. */
+/** Beside the great tent. Whoever comes near is fed. */
 function apa({ height }: Land, _: Lifts | null, treats: () => Treats): Actor {
-  const at = { x: 45, y: 1002, z: 0, turn: Math.PI };
+  const at = { x: -1639, y: 396, z: 0, turn: Math.PI / 2 };
   let fed = 0;
   return {
     at, reach: 11, range: 220,
-    sight: { middle: 1.15, from: 180, far: 3.7, high: 1.5, sway: 16, least: 1.9 },
+    sight: { middle: 1.15, from: 90, far: 3.7, high: 1.5, sway: 16, least: 1.9 },
     step(dt, eye, shown) {
       at.z = height(at.x, at.y);
-      greet(at, eye, dt, Math.PI);
+      greet(at, eye, dt, Math.PI / 2);
       fed -= dt;
       if (fed > 0 || !(far(at, eye) < 6.5 || (shown && far(at, eye) < 12))) return;
       treats().baursaks(7);
@@ -252,91 +187,32 @@ function apa({ height }: Land, _: Lifts | null, treats: () => Treats): Actor {
   };
 }
 
-/** Along the east wall of the Green Bazaar and back beside the trees: a way that both of them fit through. */
-const BAZAAR = [844.6, 2835.6, 845.9, 2835.8, 847.4, 2835.8, 847.7, 2835.7, 847.8, 2835.4, 847.6, 2833, 847.8, 2828.7, 847.8, 2826, 847.6, 2824.8, 846.8, 2822.3, 846.6, 2820.5, 846.6, 2801.8, 846.9, 2791.8, 847.3, 2790, 848.3, 2787, 848.6, 2785.3, 848.6, 2768.3, 848.4, 2766.3, 848.1, 2765.7, 847.4, 2765.5, 846.1, 2765.6, 844.7, 2766, 843.9, 2766.5, 843.5, 2767, 843.3, 2767.6, 843.1, 2768.5, 843.1, 2801.8, 842.6, 2807.3, 842.6, 2817.3, 842.7, 2819.3, 843.4, 2821.8, 843.5, 2823, 843.6, 2833.5, 843.7, 2834.6, 844, 2835.2];
-/** The donkey goes where he has gone. */
-function aldar({ height }: Land): Actor {
-  const trail = new Trail(BAZAAR, true);
-  const it = new Pacer(trail, 0.95, 0, 30);
-  const donkey = { x: 0, y: 0, z: 0, turn: 0 };
-  const at = { x: it.x, y: it.y, z: 0, turn: it.turn };
-  return {
-    at, also: donkey, goes: true, reach: 16, range: 260,
-    sight: { middle: 1.05, from: 52, far: 5.2, high: 1.55, sway: 22, least: 2.4 },
-    step(dt) {
-      it.step(dt);
-      Object.assign(at, { x: it.x, y: it.y, z: height(it.x, it.y), turn: it.turn });
-      const p = trail.at(it.s - 1.75);
-      Object.assign(donkey, { x: p.x, y: p.y, z: height(p.x, p.y) });
-      donkey.turn += turned(donkey.turn / RAD, p.turn / RAD) * RAD * soft(dt, 3);
-    },
-    draw(to) {
-      guest(to, 'aldar', at, it.gone, it.speed);
-      beast(to, 'donkey', donkey, it.gone, it.speed);
-    },
-  };
-}
-
-/** Always a little ahead, however fast somebody runs after him, and gone where the alley ends. */
-function black(land: Land): Actor {
-  const { height } = land;
-  const room = between(land);
-  const trail = new Trail([362, 591, 348, 756, 347, 775, 331, 945, 328, 970, 296, 1321, 294, 1342, 277, 1512]);
-  const it = new Pacer(trail, 1.35, 1e9, trail.long * 0.32);
-  const at = { x: it.x, y: it.y, z: 0, turn: it.turn };
-  let [was, closing] = [Infinity, 0];
-  return {
-    at, goes: true, reach: 48, range: 200,
-    sight: { middle: 1.25, from: 180, far: 6.4, high: 1.75, sway: 9, least: 4 },
-    wake(eye) {
-      const { s } = trail.beside(eye.x, eye.y);
-      const way = Math.cos(eye.turn - trail.at(s).turn) >= 0 ? 1 : -1;
-      it.from(clamp(s + way * 34, 1, trail.long - 1), way);
-      was = Infinity;
-    },
-    step(dt, eye, shown) {
-      const d = far(at, eye);
-      if (dt > 0 && was < Infinity) closing += (clamp((was - d) / dt, 0, 14) - closing) * soft(dt, 3);
-      was = d;
-      const pressed = shown ? 0 : clamp((26 - d) / 14);
-      it.pace = 1.35 + pressed * (closing + it.speed - 1.35 + 0.4 * pressed);
-      it.pace = clamp(it.pace, 1.35, 9);
-      it.step(dt, room, 0.75);
-      Object.assign(at, { x: it.x, y: it.y, z: height(it.x, it.y), turn: it.turn });
-    },
-    there: () => it.s > 0.5 && it.s < trail.long - 0.5,
-    draw(to) {
-      if (this.there!()) guest(to, 'black', at, it.gone, it.speed);
-    },
-  };
-}
-
-/** Looks up and down the street for his rocket. */
+/** Stands before the glass ball of Expo and looks for his rocket. */
 function cosmonaut({ height }: Land): Actor {
-  const at = { x: -1426, y: 177, z: 0, turn: -1.2 };
+  const at = { x: -1021, y: -4204, z: 0, turn: 0 };
   let time = 0;
   return {
     at, reach: 15, range: 220,
-    sight: { middle: 1.15, from: 292, far: 4.3, high: 1.4, sway: 18, least: 1.9 },
+    sight: { middle: 1.15, from: 8, far: 4.3, high: 1.4, sway: 18, least: 1.9 },
     step(dt, eye) {
       time += dt;
       at.z = height(at.x, at.y);
-      greet(at, eye, dt, -1.17 + 0.6 * Math.sin(time * 0.35) * Math.abs(Math.sin(time * 0.17)), 9);
+      greet(at, eye, dt, 0.6 * Math.sin(time * 0.35) * Math.abs(Math.sin(time * 0.17)), 9);
     },
     draw: (to) => guest(to, 'cosmonaut', at),
   };
 }
 
-/** Sits where the stairs up the dam of Medeu end. Whoever comes too near sees it walk away along the crest, and come back later. */
+/** Sits in front of the ice palace that is called after it. Whoever comes too near sees it walk away along the wall, and come back later. */
 function leopard({ height }: Land): Actor {
-  const trail = new Trail([9499.5, -9682, 9512, -9676, 9530, -9678, 9552, -9673, 9580, -9671]);
+  const trail = new Trail([-2536, -2040, -2470, -2064]);
   const it = new Pacer(trail, 0);
-  const at = { x: it.x, y: it.y, z: 0, turn: 0.05 };
-  const home = 0.05;
+  const at = { x: it.x, y: it.y, z: 0, turn: 0 };
+  const home = 0;
   let [pose, away] = [1, 0];
   return {
     at, reach: 24, range: 320,
-    sight: { middle: 0.55, from: 168, far: 4.4, high: 1.3, sway: 26, least: 2.2 },
+    sight: { middle: 0.55, from: 14, far: 4.4, high: 1.3, sway: 26, least: 2.2 },
     step(dt, eye, shown) {
       const d = far(at, eye);
       if (!shown && d < 7.5) away = 16;
@@ -361,26 +237,13 @@ function leopard({ height }: Land): Actor {
   };
 }
 
-function yeti({ height }: Land): Actor {
-  const at = { x: 13520, y: -13900, z: 0, turn: 0.6 };
-  return {
-    at, reach: 40, range: 500,
-    sight: { middle: 1.35, from: 34, far: 5.6, high: 1.6, sway: 22, least: 2.4 },
-    step(dt, eye) {
-      at.z = height(at.x, at.y);
-      greet(at, eye, dt, 0.6, 60);
-    },
-    draw: (to) => guest(to, 'yeti', at, 0, 0, 1.35),
-  };
-}
-
-/** Comes down from the stars when somebody is there. The ram that was to show them the way is still in the light. */
+/** Comes down from the stars to the glass ball, which looks like one of theirs. The ram that was to show them the way is still in the light. */
 function saucer({ height }: Land): Actor {
-  const at = { x: 2118, y: -20064, z: 0, turn: 0 };
+  const at = { x: -1028, y: -4165, z: 0, turn: 0 };
   let much = 0;
   return {
     at, reach: 170, range: 5000,
-    sight: { middle: 9.5, from: 20, far: 30, high: 2.2, sway: 26, least: 14, wide: 17 },
+    sight: { middle: 9.5, from: 4, far: 30, high: 2.2, sway: 26, least: 14, wide: 17 },
     rest: () => void (much = 0),
     step(dt, eye) {
       at.z = height(at.x, at.y);
@@ -395,12 +258,12 @@ function saucer({ height }: Land): Actor {
   };
 }
 
-/** Along the promenade of lake Sayran, under the water and up again. */
+/** In the Ishim where it is widest, under the water and up again. */
 function monster(): Actor {
   const trail = new Trail(SWIM, true);
   // it begins where the sun is on it, with trees behind
   const it = new Pacer(trail, 1.9, 0, trail.long * 0.27);
-  const at: Spot = { x: it.x, y: it.y, z: sayran(it.x, it.y), turn: it.turn, water: sayran };
+  const at: Spot = { x: it.x, y: it.y, z: ishim(it.x, it.y), turn: it.turn, water: ishim };
   let [time, much] = [0, 0];
   return {
     at, goes: true, reach: 100, range: 1200,
@@ -413,7 +276,7 @@ function monster(): Actor {
       const up = shown || time % 43 < 34;
       much = clamp(much + (up ? dt : -dt) / 2.6);
       it.step(dt);
-      Object.assign(at, { x: it.x, y: it.y, z: sayran(it.x, it.y), turn: it.turn });
+      Object.assign(at, { x: it.x, y: it.y, z: ishim(it.x, it.y), turn: it.turn });
     },
     there: () => much > 0.4,
     draw(to, t, eye) {
@@ -422,9 +285,9 @@ function monster(): Actor {
   };
 }
 
-/** Five of them in a row, the white one first. */
+/** Five of them in a row, the white one first, where the city ends and the steppe begins. */
 function caravan({ height, room }: Land): Actor {
-  const trail = new Trail(ring(-6325, 10880, 92, 150, 36), true);
+  const trail = new Trail(ring(4023, -1102, 80, 120, 36), true);
   const it = new Pacer(trail, 1.05, 0, 40);
   const at = { x: it.x, y: it.y, z: 0, turn: it.turn };
   const others = [1, 2, 3, 4].map(() => ({ x: 0, y: 0, z: 0, turn: NaN }));
@@ -448,15 +311,15 @@ function caravan({ height, room }: Land): Actor {
   };
 }
 
-/** Over the Square, for whoever has said the word. */
+/** Behind Baiterek, for whoever has said the word. */
 function salute({ height }: Land, _: Lifts | null, treats: () => Treats): Actor {
-  const at = { x: 8, y: -62, z: height(8, -62), turn: 0 };
+  const at = { x: 130, y: -32, z: height(130, -32), turn: 0 };
   /** seconds: the first rocket rises when whoever comes down can look up */
   const FIRST = 1.2;
   let wait = FIRST;
   return {
     at, reach: 0, range: 3000,
-    sight: { middle: 92, from: 2.5, far: 236, high: 5, sway: 5, least: 90 },
+    sight: { middle: 92, from: 284, far: 236, high: 5, sway: 5, least: 90 },
     rest: () => void (wait = FIRST),
     step(dt, _eye, shown) {
       at.z = height(at.x, at.y);
@@ -469,7 +332,7 @@ function salute({ height }: Land, _: Lifts | null, treats: () => Treats): Actor 
   };
 }
 
-const ROLES: Record<string, (land: Land, lifts: Lifts | null, treats: () => Treats) => Actor> = { tram, saiga, golden, ram, yurt, tulpar, apa, aldar, black, cosmonaut, bars: leopard, yeti, saucer, monster, caravan, salute };
+const ROLES: Record<string, (land: Land, lifts: Lifts | null, treats: () => Treats) => Actor> = { saiga, golden, yurt, tulpar, apa, cosmonaut, bars: leopard, saucer, monster, caravan, salute };
 
 /** For the tests as well: they go through the real city without anybody to draw them. */
 export function engage(wonders: Wonder[], land: Land, lifts: Lifts | null, treats: () => Treats): Map<string, Actor> {

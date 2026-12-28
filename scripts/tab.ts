@@ -1,6 +1,6 @@
 /**
  * A tab in a Chromium browser that was started with a debugging port, for example
- *   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir=/tmp/almaty-chrome
+ *   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --remote-debugging-port=9222 --user-data-dir=/tmp/astana-chrome
  */
 export interface Tab {
   size(width: number, height: number, density: number): Promise<void>;

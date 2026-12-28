@@ -1,16 +1,16 @@
-"""Imports the 3D map of Almaty into Blender (tested on 5.2). Needs only what Blender ships with.
+"""Imports the 3D map of Astana into Blender (tested on 5.2). Needs only what Blender ships with.
 
 From another script or the Python console:
 
-    import sys; sys.path.append("/path/to/almaty-3d/blender")
-    from import_almaty import import_city, project
+    import sys; sys.path.append("/path/to/astana-3d/blender")
+    from import_astana import import_city, project
 
     city = import_city()                                       # everything, about ten seconds
     city = import_city(center=project(76.9575, 43.2451), radius=1500)   # one district
 
 As a script, to get a .blend:
 
-    blender --background --python blender/import_almaty.py -- --radius 5000 --save city.blend
+    blender --background --python blender/import_astana.py -- --radius 5000 --save city.blend
 
 Units are metres, X east, Y north, Z above sea level, origin at Republic Square.
 
@@ -45,7 +45,7 @@ SKIRT = 3.0  # walls go this far below the lowest corner, so that no house hangs
 
 # ------------------------------------------------------------------ projection (see shared/projection.ts)
 
-LAT0, LON0 = 43.238, 76.9455
+LAT0, LON0 = 51.1283, 71.4304
 _A, _F = 6378137.0, 1 / 298.257223563
 _N = _F / (2 - _F)
 _RECT = _A / (1 + _N) * (1 + _N**2 / 4 + _N**4 / 64)
@@ -380,13 +380,13 @@ def import_city(
     terrain_radius=None,
     skip=(),
     materials=None,
-    collection="Almaty",
+    collection="Astana",
 ):
     """Builds the city and returns a dict of objects: terrain, buildings, roads, rails, cables, water, rivers, parks.
 
     center          local metres, use project(lon, lat); the middle of the map by default
     radius          metres; None is the whole map. The terrain is not cut unless terrain_radius is given,
-                    because the mountains are 15 km away from the centre
+                    because the steppe goes on for 15 km around the centre
     terrain_step    30 is the full grid (4 million quads), 60 or 90 are lighter
     skip            OSM ids of buildings to leave out: 123, "way/123", "relation/45" (or -45)
     materials       dict with any of the keys terrain, buildings, roads, water, parks
@@ -423,7 +423,7 @@ def _main(argv):
     import argparse
     import time
 
-    p = argparse.ArgumentParser(prog="import_almaty.py")
+    p = argparse.ArgumentParser(prog="import_astana.py")
     p.add_argument("--center", nargs=2, type=float, metavar=("LON", "LAT"))
     p.add_argument("--radius", type=float)
     p.add_argument("--terrain-step", type=float, default=30)

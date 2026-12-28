@@ -34,8 +34,6 @@ const KINDS: Record<string, RegExp> = {
 
 /** Everybody says it, OpenStreetMap does not. */
 const CALLED: Record<string, string[]> = {
-  'Центральный парк культуры и отдыха': ['Парк Горького'],
-  'Парк имени Первого президента Республики Казахстан': ['Парк Первого Президента'],
 };
 
 const values = (tags: Tags, test: RegExp) => [...new Set(Object.entries(tags).flatMap(([k, v]) => (test.test(k) ? v.split(';').map((s) => s.trim()) : [])))].filter(Boolean);

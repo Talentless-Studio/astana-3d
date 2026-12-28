@@ -125,19 +125,14 @@ function pack(l: Source): { bytes: Uint8Array; triangles: number; radius: number
   return { bytes, triangles: columns.index.length / 3, radius };
 }
 
-/** Chosen by eye: Hotel Kazakhstan stands in front of the palace, Medeu is an oval only from the corner, and four houses turn their fronts to the mountains: the old House of Government, the station, the theatre and Nurly Tau. */
-const HEADINGS: Record<string, number> = { palace_republic: 100, medeu: 160, kbtu: 354, almaty2_station: 4, auezov_theatre: 5, nurly_tau: 25 };
+/** Chosen by eye, where the front is not the best side. */
+const HEADINGS: Record<string, number> = {};
 
 /**
  * Where the page looks when it shows the landmark, degrees from north. All models have their front at -y, and the front
- * is what the photos show; the back is often a guess (landmarks/NOTES.md). So the camera turns towards the front, but
- * not further than 45 degrees from south, where the mountains are.
+ * is what the photos show; the back is often a guess (landmarks/NOTES.md). So the camera turns towards the front.
  */
-function heading(id: string, turn: number): number {
-  if (HEADINGS[id]) return HEADINGS[id];
-  const off = ((((-turn - 180) % 360) + 540) % 360) - 180;
-  return Math.abs(off) > 135 ? 180 : Math.round(180 + Math.min(Math.max(off, -45), 45));
-}
+const heading = (id: string, turn: number): number => HEADINGS[id] ?? Math.round(((-turn % 360) + 360) % 360);
 
 const sources = existsSync(list) ? (JSON.parse(readFileSync(list, 'utf8')) as Source[]) : [];
 rmSync(out, { recursive: true, force: true });

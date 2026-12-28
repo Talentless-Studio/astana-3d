@@ -58,10 +58,9 @@ test('notes lie on the map, no two at one place', () => {
   for (const id of hidden) assert.equal(readLink(`#${id}`).egg, id, 'its name is its link');
   assert.equal(new Set(stops.map((n) => n.id)).size, stops.length);
   for (const [i, n] of placed.entries()) {
-    // the farthest one hangs at the space station, over 3300 m
-    assert.ok(Math.abs(n.x) < 24000 && Math.abs(n.y) < 24000, n.id);
+    assert.ok(Math.abs(n.x) < 18000 && Math.abs(n.y) < 19000, n.id);
     for (const o of placed.slice(i + 1)) assert.ok(Math.hypot(n.x - o.x, n.y - o.y) > 6, `${n.id} and ${o.id}`);
-    assert.ok(groundAt(ground, n.x, n.y) > 500, n.id);
+    assert.ok(groundAt(ground, n.x, n.y) > 320, n.id);
   }
   // somebody can walk at most of them
   const known = new Set(index.streets);
@@ -107,7 +106,6 @@ test('the tour leads beside the roads and not onto them', () => {
     const at = (side: number) => Math.floor(((y - b.y) / BLOCK) * side) * side + Math.floor(((x - b.x) / BLOCK) * side);
     const k = 4 * at(Math.sqrt(b.near.length / 4));
     assert.ok(b.near[k] < 127, `${id} is on a road`);
-    // the ice of Medeu lies inside of a landmark, only its model knows what stands there
     if (b.near[k + 2]) assert.ok(b.solid[at(Math.sqrt(b.solid.length))] > 0.5 * 64, `${id} is in a wall or a tree`);
   }
 });

@@ -1,6 +1,6 @@
 /**
  * Things that should not be there: the ghost of a tram, a flying saucer, the beast of lake
- * Sayran. Models for things.ts, and where their parts are at any second.
+ * the Ishim. Models for things.ts, and where their parts are at any second.
  */
 import { ball as round, block, disc, face, lid, type Made, mold, tube } from './models-parts.ts';
 import type { Mold, Point, Solid, Stuff, Tone } from './mold.ts';
@@ -517,10 +517,10 @@ export const lifted = ({ x, y, z }: Spot, t: number): Spot & { roll: number } =>
   x: x + 0.7 * Math.sin(t * 0.31), y: y + 0.7 * Math.cos(t * 0.23), z: z + 5.2 + 2.1 * Math.sin(t * 0.4), turn: t * 0.35, roll: 0.55 * Math.sin(t * 0.52) + 0.25 * Math.sin(t * 0.91),
 });
 
-/** Where the beast swims round and round, in the east of lake Sayran, not far from the shore where people walk: x, y, x, y… */
+/** Where the beast swims round and round, in the Ishim off the old centre, where it is two hundred metres wide: x, y, x, y… */
 export const SWIM: number[] = Array.from({ length: 28 }, (_, i) => {
   const a = ((i + 0.5) / 28) * 2 * Math.PI;
-  return [-6288 + 34 * Math.sin(a), 430 + 60 * Math.sign(Math.cos(a)) + 34 * Math.cos(a)];
+  return [-480 + 34 * Math.sin(a), 3440 + 20 * Math.sign(Math.cos(a)) + 34 * Math.cos(a)];
 }).flat();
-/** How high the water stands there. Our lakes lean with their shores, see lakeOf() in channel.ts: here it climbs from the lowest place of the shore in the west. */
-export const sayran = (x: number, y: number): number => 773.36 + 0.04 * Math.hypot(x + 6361.9, y - 382.7);
+/** How high the water stands there: it leans a little with its shores, see lakeOf() in channel.ts. */
+export const ishim = (x: number, y: number): number => 348.02 + 0.0018 * (y - 3440) - 0.0004 * (x + 480);

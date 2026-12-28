@@ -17,11 +17,12 @@ const SURFACE: [RegExp, number][] = [[/^asphalt|^paved|chipseal/, 1], [/paving_s
 const ROUGH: Partial<Record<Way | Field, number>> = { track: 0.35, path: 0.35, river: 0.5, stream: 0.4, rail: 0.25, street: 0.2, service: 0.2, wood: 1, scrub: 1, rock: 1.5, water: 0.5, lawn: 0.4, cemetery: 0.6, park: 0.5, site: 0.6 };
 /** a tile knows this much of its neighbours */
 const EDGE = 60;
-/**
- * What belongs to the models of the landmarks by now, by its number in OpenStreetMap: the terrace of the opera and its
- * steps, the stairs of the university, the drive before the academy, and the statues of Abylai Khan and of Abay.
- */
-const MODELLED = new Set([1459522452, 1459522453, 1458055624, 1458055651, 1458055653, 1454393280, 1454393281, 1454393284, 1776951610, 2420909713]);
+/** What belongs to the models of the landmarks, by its number in OpenStreetMap: steps, terraces, statues. */
+const MODELLED = new Set<number>([
+  1454123095, 1454123096, 1454123097, 1454123098, 1548129893, 1548129894, 1548129895, // bayterek
+  3464331, 258105288, 1449295038, 1449295054, // khan_shatyr
+  19079236, 513991511, 513991514, 1099871715, 1099871716, 1099871731, 1099871732, 1138239988, // peace_palace
+]);
 
 export function wayOf(t: Tags): Way | null {
   const under = !!t.tunnel && t.tunnel !== 'no';

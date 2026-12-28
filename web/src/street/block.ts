@@ -4,7 +4,7 @@
  * things that stand there. Works without a page and without a graphics card.
  *
  * OpenStreetMap knows the axis of a road and rarely more. What lies beside it follows from
- * the rules of Almaty: kerb, a strip with lamps, the aryk, a row of trees, the pavement.
+ * the rules of Astana: kerb, a strip with lamps, a row of trees, the pavement. Nobody has dug aryks here.
  */
 import { BACKWARDS, BRIDGE, FIELD, LIT, MARKED, ONEWAY, ROUND, SIGNALS, SPOT, WAY } from '../../../shared/street.ts';
 import { type GroundData, drawnAt, groundAt } from '../city/ground.ts';
@@ -67,7 +67,7 @@ export interface BlockData {
   flocks: Float32Array<ArrayBuffer>;
 }
 
-/** Squares along a block in the picture of the roofs, and metres in one step of it: the tower on Kok-Tobe has 371. */
+/** Squares along a block in the picture of the roofs, and metres in one step of it. */
 export const ROOFS = 32;
 export const ROOF_STEP = 1.5;
 
@@ -95,9 +95,9 @@ function traitOf(r: Road | undefined): Trait {
   if (r.way <= WAY.trunk) return { ...NONE, kerb: true, lamp: 0.8, tall: 10, gap: 34 };
   if (r.country) return r.flags & LIT ? { ...NONE, lamp: 0.9, tall: 8, gap: 42 } : NONE;
   if (r.high) return r.way <= WAY.tertiary ? { ...NONE, kerb: true, lamp: 0.65, tall: 9, gap: 36, walk: 2.6, half: 1.1 } : { ...NONE, kerb: r.way === WAY.street, fence: small && r.way !== WAY.track ? 2 : 0 };
-  if (r.way <= WAY.secondary) return { kerb: true, lamp: 0.65, tall: 9.5, gap: 32, aryk: true, tree: 2.4, walk: 4.7, half: 1.55, fence: small ? 7.4 : 0, park: 0 };
-  if (r.way === WAY.tertiary) return { kerb: true, lamp: 0.65, tall: 9, gap: 34, aryk: true, tree: 2.35, walk: 4.3, half: 1.2, fence: small ? 6.6 : 0, park: small ? 0.12 : 0.34 };
-  if (r.way === WAY.street) return small ? { ...NONE, lamp: 0.8, tall: 7, gap: 38, fence: 2.6, park: 0.1 } : { kerb: true, lamp: 0.65, tall: 8, gap: 36, aryk: true, tree: 2.3, walk: 4.1, half: 1.0, fence: 0, park: 0.42 };
+  if (r.way <= WAY.secondary) return { kerb: true, lamp: 0.65, tall: 9.5, gap: 32, aryk: false, tree: 2.4, walk: 4.7, half: 1.55, fence: small ? 7.4 : 0, park: 0 };
+  if (r.way === WAY.tertiary) return { kerb: true, lamp: 0.65, tall: 9, gap: 34, aryk: false, tree: 2.35, walk: 4.3, half: 1.2, fence: small ? 6.6 : 0, park: small ? 0.12 : 0.34 };
+  if (r.way === WAY.street) return small ? { ...NONE, lamp: 0.8, tall: 7, gap: 38, fence: 2.6, park: 0.1 } : { kerb: true, lamp: 0.65, tall: 8, gap: 36, aryk: false, tree: 2.3, walk: 4.1, half: 1.0, fence: 0, park: 0.42 };
   return { ...NONE, kerb: !small && r.way !== WAY.track, fence: small && r.way === WAY.service ? 1.6 : 0 };
 }
 
@@ -434,13 +434,15 @@ export function buildBlock(plan: Plan, bx: number, by: number, ground: GroundDat
   }
 
   // ---- rows of trees along the streets
+  /** 0 on the left bank, which was steppe thirty years ago: its trees are young and stand far apart. 1 in the old centre, where they were planted in the fifties. */
+  const aged = Math.min(Math.max((y0 + BLOCK / 2 - 2600) / 900, 0), 1);
   const trees: number[] = [];
   /** `much` = how close to each other they may stand */
   const plant = (x: number, y: number, sort: number, scale: number, much = 3.2): boolean => {
     if (busy(x, y, 0.4) || around.wall(x, y) > -1.2 || inSight(sights, x, y) || inSight(swaths, x, y) || (runs.length && toRun(x, y) < 16.5 + 3 * chance(x, y, 90))) return false;
     for (let i = 0; i < trees.length; i += 2) if (Math.abs(trees[i] - x) < much && Math.abs(trees[i + 1] - y) < much && Math.hypot(trees[i] - x, trees[i + 1] - y) < much) return false;
     trees.push(x, y);
-    put('tree', x, y, chance(x * 7, y * 7, 1) * 2 * Math.PI, scale, chance(x * 7, y * 7, 2), sort);
+    put('tree', x, y, chance(x * 7, y * 7, 1) * 2 * Math.PI, scale * (0.58 + 0.37 * aged), chance(x * 7, y * 7, 2), sort);
     if (inside(x, y)) stops.push(x, y, 0.22);
     return true;
   };
@@ -479,13 +481,13 @@ export function buildBlock(plan: Plan, bx: number, by: number, ground: GroundDat
       const r = roadOf(x, y);
       const small = (r?.homes ?? 0.5) > 0.55;
       const dice = chance(i, j, 23);
-      const share = how > 0.9 ? 0.1 : how > 0.76 ? 0.24 : how > 0.6 ? 0.62 : how > 0.45 ? (wild ? 0.35 : small ? 0.2 : 0.13) : 0;
-      if (dice > share || nearest(g, paint, x, y) > 0.1 || !free(x, y, 1.1) || sample(g, wall, x, y) > -2.2) continue;
+      const share = how > 0.9 ? 0.1 : how > 0.76 ? 0.24 : how > 0.6 ? 0.62 : how > 0.45 ? (wild ? 0.35 : small ? 0.12 : 0.09) : 0;
+      if (dice > share * (0.4 + 0.5 * aged) || nearest(g, paint, x, y) > 0.1 || !free(x, y, 1.1) || sample(g, wall, x, y) > -2.2) continue;
       const kind = chance(i, j, 24);
       const z = level(x, y);
       // the forest ends at 2700 metres, above it there is grass and then stones
       if (z > 2450 + 300 * dice / share) continue;
-      const sort = z > 1300 ? (kind < 0.86 ? 4 : 2) : how < 0.6 && small ? 5 : kind < (how > 0.6 ? 0.2 : 0.08) ? 4 : Math.floor(chance(i, j, 25) * 4);
+      const sort = z > 1300 ? (kind < 0.86 ? 4 : 2) : how < 0.6 && small ? (kind < 0.35 ? 5 : kind < 0.7 ? 3 : 1) : kind < (how > 0.6 ? 0.26 : 0.1) ? 4 : kind < 0.62 ? 3 : Math.floor(chance(i, j, 25) * 4);
       plant(x, y, sort, (sort === 5 ? 0.85 : 0.7) + 0.5 * chance(i, j, 26), 3);
     }
   }

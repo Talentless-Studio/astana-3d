@@ -9,8 +9,8 @@ import { modelOf, VEHICLES } from '../web/src/street/vehicles.ts';
 import { blockAt, finite, luck, netOf } from './streets.ts';
 
 const STEP = 1 / 30;
-/** The crossing of Abay avenue and Dostyk avenue: lights, trams of cars, a square next to it. */
-const [X, Y] = [905, 590];
+/** A crossing on the left bank, three streets north of Baiterek: lights, two wide streets, houses around it. */
+const [X, Y] = [1045, 1489];
 
 function streets(seed: number): Traffic {
   const t = new Traffic({ most: 70, near: 200, far: 330 }, luck(seed));
@@ -34,7 +34,7 @@ function touch(a: Car, b: Car): boolean {
   return true;
 }
 
-test('a minute at the crossing of Abay and Dostyk: cars drive, wait and do not run into each other', () => {
+test('a minute at a crossing: cars drive, wait and do not run into each other', () => {
   const t = streets(3);
   let [seconds, overlaps, moving, jumps] = [0, 0, 0, 0];
   for (let i = 0; i < 60 / STEP; i++) {
@@ -121,7 +121,7 @@ test('people walk along the pavements and never far from them', () => {
 });
 
 test('cars that drive keep clear of cars that are parked', () => {
-  // a quarter of flats with cars along the kerbs, west of the Palace
+  // a quarter of flats with cars along the kerbs
   const [x, y] = [632, 441];
   const parked: Car[] = [];
   for (let i = -2; i <= 2; i++) {

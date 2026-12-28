@@ -24,16 +24,16 @@ test('the yurt has a link too, although OpenStreetMap does not know it', () => {
   const hash = writeLink(pose, { house: 0, day: false, smog: false });
   assert.match(hash, /,yurt$/);
   assert.equal(readLink(hash).house, 0);
-  assert.equal(readLink('#43.238,76.9455').house, null);
+  assert.equal(readLink('#51.1283,71.4304').house, null);
 });
 
 test('a link that a messenger has rewritten still opens', () => {
-  assert.equal(readLink('#43.23800%2C76.94550%2C330%2C180%2C21%2Cw755386747').house, 755386747);
+  assert.equal(readLink('#51.12830%2C71.43040%2C330%2C180%2C21%2Cw755386747').house, 755386747);
   assert.equal(readLink('#%').pose, null);
 });
 
 test('a place alone is enough, rubbish is ignored', () => {
-  const { pose: only } = readLink('#43.238,76.9455');
+  const { pose: only } = readLink('#51.1283,71.4304');
   assert.ok(Math.abs(only!.x!) < 0.01 && Math.abs(only!.y!) < 0.01);
   assert.equal(only!.distance, undefined);
   assert.equal(readLink('').pose, null);
@@ -49,9 +49,9 @@ test('the hour, the season, the weather and the way to move are in the link too'
   assert.deepEqual({ hour: link.hour, season: link.season, weather: link.weather, way: link.way }, at);
   // a clear sky goes without saying, and links from before the seasons still say nothing about them
   assert.doesNotMatch(writeLink(pose, { house: null, hour: 12, weather: 'clear' }), /clear/);
-  const old = readLink('#43.238,76.9455,330,180,21,day');
+  const old = readLink('#51.1283,71.4304,330,180,21,day');
   assert.deepEqual([old.day, old.hour, old.season, old.weather, old.way], [true, null, null, null, null]);
-  assert.equal(readLink('#43.238,76.9455,330,180,21,t25').hour, null);
+  assert.equal(readLink('#51.1283,71.4304,330,180,21,t25').hour, null);
 });
 
 test('everything that is hidden has links of its own', () => {
@@ -66,13 +66,13 @@ test('everything that is hidden has links of its own', () => {
 });
 
 test('one hidden thing has a link too: its name alone', () => {
-  for (const id of ['yeti', 'metro-23', 't1-glacier']) {
+  for (const id of ['bars', 'metro-23', 't1-glacier']) {
     const link = readLink(`#${id}`);
     assert.deepEqual([link.egg, link.pose, link.house], [id, null, null]);
   }
   // the yurt is a house on the map, and somebody lives in it
   assert.deepEqual([readLink('#yurt').egg, readLink('#yurt').house], ['yurt', null]);
-  assert.deepEqual([readLink('#43.238,76.9455,yurt').egg, readLink('#43.238,76.9455,yurt').house], [null, 0]);
+  assert.deepEqual([readLink('#51.1283,71.4304,yurt').egg, readLink('#51.1283,71.4304,yurt').house], [null, 0]);
   // words with a meaning of their own, and what is no word at all
-  for (const hash of ['', '#', '#day', '#walk', '#winter', '#apples', '#eggs', '#w755386747', '#t17.5', '#43.238,76.9455', '#yeti,day', '#%', '#<b>', '#Йети']) assert.equal(readLink(hash).egg, null, hash);
+  for (const hash of ['', '#', '#day', '#walk', '#winter', '#apples', '#eggs', '#w755386747', '#t17.5', '#51.1283,71.4304', '#bars,day', '#%', '#<b>', '#Йети']) assert.equal(readLink(hash).egg, null, hash);
 });

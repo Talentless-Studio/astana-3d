@@ -220,7 +220,7 @@ export class Hud {
     this.speak();
   }
 
-  /** The plate on the nearest house; in the mountains there is none, but there is a height. */
+  /** The plate on the nearest house; out on the steppe there is none, but there is a height. */
   here(names: Names | null, no: string | null, above: number, again = false): void {
     const was = this.place;
     if (!again && was && was.names === names && was.no === no && (names || Math.abs(was.above - above) < 1)) return;
@@ -278,8 +278,7 @@ export class Hud {
       dot.hidden = !a;
       if (!a) return;
       dot.className = a.wonder ? 'wonder' : '';
-      // the top of the disc is south, where the mountains are
-      const angle = ((a.bearing - 180) * Math.PI) / 180;
+      const angle = (a.bearing * Math.PI) / 180;
       const r = 14 + 26 * a.far;
       dot.style.transform = `translate(${(Math.sin(angle) * r).toFixed(1)}px, ${(-Math.cos(angle) * r).toFixed(1)}px)`;
     });

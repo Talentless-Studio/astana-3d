@@ -25,7 +25,7 @@ export interface Actions {
   again: () => void;
   smog: () => void;
   light: () => void;
-  mountains: () => void;
+  north: () => void;
   share: () => void;
   tongue: (t: Tongue) => void;
   /** the search field was opened: a good moment to load the address index */
@@ -36,7 +36,7 @@ export interface Actions {
   out: () => void;
   /** somebody is about to go there */
   outSoon: () => void;
-  /** another hour, season or weather; null = as it is in Almaty right now */
+  /** another hour, season or weather; null = as it is in Astana right now */
   sky: (to: Partial<When> | null) => void;
 }
 
@@ -140,9 +140,9 @@ export class Ui {
     this.actions.started();
   }
 
-  /** Turns the disc so that the word for "up" points at the mountains. */
+  /** Turns the disc so that its letter points north. */
   heading(degrees: number): void {
-    const a = Math.round((180 - degrees) * 2) / 2;
+    const a = Math.round(-degrees * 2) / 2;
     if (a === this.turned) return;
     this.turned = a;
     this.disc.style.transform = `rotate(${a}deg)`;
@@ -345,7 +345,7 @@ export class Ui {
     }
     $<HTMLInputElement>('hour').oninput = (e) => actions.sky({ hour: Number((e.target as HTMLInputElement).value) % 24 });
     $('light').onclick = actions.light;
-    $('compass').onclick = actions.mountains;
+    $('compass').onclick = actions.north;
     $('share').onclick = actions.share;
 
     const card = $<HTMLDialogElement>('card');

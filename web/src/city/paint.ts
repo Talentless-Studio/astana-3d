@@ -1,7 +1,7 @@
 /**
  * Colours and materials of the houses. What somebody has written into OpenStreetMap wins; for
- * all the others the palette below is drawn from walks through Almaty: yellow plaster in the
- * old centre, panels and tiles in the micro-districts, brick and siding among the gardens.
+ * all the others the palette below is drawn from the streets of Astana: plaster in the old
+ * centre on the right bank, panels and brick in the districts around it, pale tiles and glass on the left bank.
  */
 
 /** wall materials, two bits in `look` */
@@ -28,8 +28,10 @@ const pack = (hex: string) => {
 const COTTAGE: Choice[] = [
   [0.2, 'd8d2c4', PLASTER], [0.17, 'c9b48c', PLASTER], [0.16, '8c4c38', BRICK], [0.15, 'c2a26c', BRICK], [0.1, '9b978d', PLASTER], [0.08, 'aab6ba', PLASTER], [0.07, 'a9b295', PLASTER], [0.07, 'b98a68', BRICK],
 ];
-/** hotels, huts and the stations of the cable cars: whoever builds high in the mountains does not carry panels there */
-const LODGES: Choice[] = [[0.3, '7a5236', PLASTER], [0.24, '9c4a34', PLASTER], [0.2, 'c9c3b4', PLASTER], [0.16, '5c4634', PLASTER], [0.1, '8c4c38', BRICK]];
+/** the left bank, all of it younger than 1998: light tiles, beige stone, and glass between them */
+const LEFT: Choice[] = [
+  [0.24, 'e0d8c6', SLABS], [0.18, 'cdb894', SLABS], [0.16, 'dcdcd8', SLABS], [0.12, 'b98b66', BRICK], [0.11, '9aa9b4', SLABS], [0.1, '7a93a6', GLASS], [0.09, '8a8178', SLABS],
+];
 const SHEDS: Choice[] = [[0.3, '8d8a84', PLASTER], [0.25, '8a5a44', BRICK], [0.2, 'a39c8c', PLASTER], [0.15, '6f7a74', PLASTER], [0.1, 'b0a07c', BRICK]];
 const CENTRE: Choice[] = [
   [0.22, 'd3ad68', PLASTER], [0.2, 'dbc58c', PLASTER], [0.14, 'cfa38a', PLASTER], [0.14, 'ddd2b6', PLASTER], [0.14, 'c6bfae', BRICK], [0.09, 'b5a890', BRICK], [0.07, '9c5a44', BRICK],
@@ -74,10 +76,11 @@ const TAGGED = [PLASTER, PLASTER, BRICK, SLABS, GLASS, PLASTER, SLABS];
 /** `random` 0..255 belongs to the house for good, height in metres, x and y on the map; `wall`, `roof` and `material` as written in OpenStreetMap, 0 = not said. */
 export function looksOf(kind: number, random: number, height: number, pitched: boolean, x: number, y: number, wall = 0, roof = 0, material = 0): Looks {
   const [a, b] = [(random * 0.6180339887) % 1, (random * 0.7548776662 + 0.31) % 1];
-  // the "golden square" and the streets around it, built before the war and right after it
-  const centre = x > -3300 && x < 1900 && y > -400 && y < 5200;
-  const mountains = y < -9200 && x > 5000;
-  const list = mountains ? LODGES : kind === FLATS ? (height > 30 ? TOWERS : centre && height < 17.5 ? CENTRE : PANELS) : kind === SHOP ? SHOPS : kind === OFFICE ? OFFICES : kind === SCHOOL || kind === HEALTH || kind === FAITH ? SCHOOLS : kind === INDUSTRY ? WORKS : kind === GARAGE || kind === SHED ? SHEDS : kind === HOUSE || height < 9 ? COTTAGE : centre ? CENTRE : PANELS;
+  // the streets of Tselinograd between the river and the railway
+  const centre = x > -2500 && x < 1500 && y > 2600 && y < 6000;
+  const left = x > -5500 && x < 5500 && y > -7500 && y < 1900;
+  // museums, theatres and arenas have no kind of their own; on the left bank they are of glass and stone, not of panels
+  const list = kind === FLATS ? (left && height > 17 ? LEFT : height > 30 ? TOWERS : centre && height < 17.5 ? CENTRE : PANELS) : kind === SHOP ? SHOPS : kind === OFFICE ? OFFICES : kind === SCHOOL || kind === HEALTH || kind === FAITH ? SCHOOLS : kind === INDUSTRY ? WORKS : kind === GARAGE || kind === SHED ? SHEDS : kind === HOUSE || height < 9 ? COTTAGE : left ? OFFICES : centre ? CENTRE : PANELS;
   let [, colour, stuff] = pick(list, a);
   // a glass front on a one-storey kiosk looks wrong
   if (stuff === GLASS && height < 9) [, colour, stuff] = list[list.length - 1];

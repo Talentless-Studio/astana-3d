@@ -2,7 +2,7 @@
 import { type Growth, growthBetween, type Light, lightAt, type Season, sunOf, sunset, type Weather } from './light.ts';
 
 export interface When {
-  /** what the clocks of Almaty show, 0..24 */
+  /** what the clocks of Astana show, 0..24 */
   hour: number;
   season: Season;
   weather: Weather;

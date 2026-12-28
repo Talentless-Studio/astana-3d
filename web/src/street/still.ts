@@ -158,7 +158,7 @@ vec3 meadow() {
   vec3 needles = mix(mix(uLeaf.rgb, uLeaf2.rgb, step(0.62, fine.z)) * (0.55 + 0.7 * fine.w), vec3(0.021, 0.042, 0.026), smoothstep(1150.0, 1500.0, height));
   grass = mix(grass, mix(vec3(0.022, 0.034, 0.036), needles, max(uLeaf.a, 0.35)), (0.35 + 0.45 * fine.z) * smoothstep(0.1, 0.6, land.r) * 0.55);
   vec3 yards = mix(vec3(0.150, 0.122, 0.092), mix(uGrass.rgb * 0.95, lawnGreen(), uLeaf.a * 0.75) * (0.80 + 0.45 * broad.w), smoothstep(0.20, 0.50, fine.z * 0.5 + mid.w * 0.5));
-  yards = mix(cityFloor(), yards, 0.85 * (1.0 - snowAt(850.0, 0.5)) * (1.0 - smoothstep(0.10, 0.45, land.a)));
+  yards = mix(cityFloor(), yards, 0.85 * (1.0 - snowAt(350.0, 0.5)) * (1.0 - smoothstep(0.10, 0.45, land.a)));
   return mix(grass, yards * (0.75 + 0.5 * fine.w), cityAt(vPos.xy, land.a) * (1.0 - land.r * 0.7));
 }
 /** The noise of the city, one picture every \`size\` metres of r. */
@@ -222,7 +222,7 @@ void main() {
     settles = 0.0;
     up = 1.0;
   } else if ${stuffTest.water} {
-    // in a basin it only trembles; in an aryk it comes from the mountains, in a hurry
+    // in a basin it only trembles; in an aryk it is in a hurry
 #ifdef THING
     bool still_ = true, lake = false;
 #else

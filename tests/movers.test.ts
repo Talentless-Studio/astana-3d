@@ -5,11 +5,10 @@ import { MARK_STEP, type MarkMesh } from '../web/src/city/marks.ts';
 import { Drive } from '../web/src/street/drive.ts';
 import { feetOf, floorOf, icyAt, roomOf } from '../web/src/street/feet.ts';
 import type { Hands } from '../web/src/street/hands.ts';
-import { along, type Lift, Ride, string } from '../web/src/street/lifts.ts';
+import { Ride } from '../web/src/street/lifts.ts';
 import type { Car } from '../web/src/street/traffic.ts';
 import { clearest, spot, turned, Walk } from '../web/src/street/walk.ts';
-import { groundAt } from '../web/src/city/ground.ts';
-import { ground, json } from './streets.ts';
+import { ground } from './streets.ts';
 
 const STEP = 1 / 60;
 /** Fingers on some keys. */
@@ -118,27 +117,6 @@ test('stairs lead up, walls stop, and there is ice where the ice is', () => {
   assert.ok(roomOf(feet, 0, 6.5) < 0.05, 'a wall');
   assert.ok(roomOf(feet, 18, -18) < 0.05, 'nobody climbs a block of three metres');
   assert.equal(icyAt(feet, 0, 0), false);
-});
-
-test('ropes hang from mast to mast and over the ground', () => {
-  const { lifts } = json('rides.json') as { lifts: Lift[] };
-  assert.ok(lifts.length >= 8);
-  const level = (x: number, y: number) => groundAt(ground, x, y);
-  for (const lift of lifts) {
-    const rope = string(lift, level);
-    const name = rope.names.en;
-    assert.ok(rope.length > 150 && rope.length < 6000, `${name}: ${rope.length}`);
-    // the first station is the lower one
-    assert.ok(rope.posts[0][2] <= rope.posts.at(-1)![2], name);
-    let before = along(rope, 0, 1);
-    for (let s = 0; s <= rope.length; s += 5) {
-      const p = along(rope, s, 1);
-      assert.ok(Object.values(p).every(Number.isFinite), `${name} at ${s}`);
-      assert.ok(p.z > level(p.x, p.y) + 1, `${name} at ${s}: ${p.z - level(p.x, p.y)} m over the ground`);
-      assert.ok(Math.hypot(p.x - before.x, p.y - before.y, p.z - before.z) < 13, `${name} jumps at ${s}`);
-      before = p;
-    }
-  }
 });
 
 test('who turns back before the cable cars are loaded gets home', () => {

@@ -53,7 +53,7 @@ void main() {
   if (snow) p += vec3(sin(uTime * (0.7 + dice.y) + seed.x * 40.0), cos(uTime * (0.6 + seed.y) + seed.z * 40.0), 0.0) * (0.06 + 0.20 * seed.z);
   if (length(p) < uDry) return;
   // a picture takes a moment, and what moves in it is a line
-  vec3 end = p - ((snow ? uSnow : uRain) * pace - uGoes) * (snow ? 0.007 : 0.026 + 0.012 * seed.y);
+  vec3 end = p - ((snow ? uSnow : uRain) * pace - uGoes) * (snow ? 0.007 + 0.011 * smoothstep(0.6, 1.0, uStorm.z) : 0.026 + 0.012 * seed.y);
   vec3 v1 = mat3(viewMatrix) * p, v2 = mat3(viewMatrix) * end;
   if (max(v1.z, v2.z) > -0.3) return;
   float far = -0.5 * (v1.z + v2.z);
@@ -214,9 +214,11 @@ export class Fall {
   step(time: number, camera: PerspectiveCamera, { rain, flakes, wind }: Light, near: number): void {
     const dt = Math.min(Math.max(time - this.last, 0), 0.1);
     this.last = time;
-    const some = !this.city.calm && (rain > 0.01 || flakes > 0.01);
+    // for whoever has asked for less movement the snow hangs in the air as in a photograph, and rain is left out
+    const calm = this.city.calm;
+    const some = flakes > 0.01 || (rain > 0.01 && !calm);
     if (some) void this.prepare();
-    this.storm(dt, camera, wind);
+    this.storm(dt, camera, Math.min(rain, wind));
     this.city.uniforms.uStorm.value.set(rain, flakes, wind, this.flash);
     this.drops.visible = some && this.ready;
     this.bolt.visible = this.flash > 0.02 && this.ready;
@@ -227,20 +229,21 @@ export class Fall {
     const goes = u.uGoes.value.copy(eye).sub(this.eye).multiplyScalar(dt ? near / dt : 0).clampLength(0, FASTEST) as Vector3;
     this.eye.copy(eye);
     if (!some) return;
-    // storms come from the west
+    // storms come from the south-west, over the open steppe; in a buran the flakes hardly come down at all
     const gust = (1 + 0.35 * Math.sin(time * 0.31) + 0.2 * Math.sin(time * 0.83 + 1)) * wind * 4.6;
-    u.uRain.value.set(0.93 * gust, -0.36 * gust, -RAIN);
-    u.uSnow.value.set(0.56 * gust, -0.22 * gust, -SNOW);
-    round(u.uRained.value.addScaledVector(u.uRain.value, dt));
-    round(u.uSnowed.value.addScaledVector(u.uSnow.value, dt));
+    u.uRain.value.set(0.86 * gust, 0.5 * gust, -RAIN);
+    const drive = 0.6 + 2.1 * Math.min(Math.max((wind - 0.6) / 0.4, 0), 1);
+    u.uSnow.value.set(0.86 * drive * gust, 0.5 * drive * gust, -SNOW);
+    round(u.uRained.value.addScaledVector(u.uRain.value, calm ? 0 : dt));
+    round(u.uSnowed.value.addScaledVector(u.uSnow.value, calm ? 0 : dt));
     round(u.uWent.value.addScaledVector(goes, dt));
     u.uDry.value = this.dry;
   }
 
-  private storm(dt: number, camera: PerspectiveCamera, wind: number): void {
+  private storm(dt: number, camera: PerspectiveCamera, fury: number): void {
     this.age += dt;
-    // only a storm has the full wind
-    if (wind > 0.9) {
+    // only a storm has the full wind and the full rain: a buran has no lightning
+    if (fury > 0.9) {
       this.wait -= dt;
       if (this.wait < 0) this.strike(camera);
     } else this.wait = Math.min(this.wait, 2.5);

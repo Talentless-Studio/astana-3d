@@ -44,9 +44,9 @@
   },
   "guess": {
     "samples": 21287,
-    "exact": 16843,
-    "withinOneFloor": 18467,
-    "meanErrorFloors": 0.75,
+    "exact": 16886,
+    "withinOneFloor": 18741,
+    "meanErrorFloors": 0.76,
     "table": {
       "*/0": 1,
       "*/1": 1,
@@ -78,11 +78,11 @@
       "house/6": 2,
       "house/7": 9,
       "industry": 1,
-      "office": 5,
+      "office": 4,
       "office/5": 5,
       "office/6": 4,
-      "office/7": 8,
-      "office/8": 4,
+      "office/7": 6,
+      "office/8": 3,
       "other": 1,
       "other/0": 1,
       "other/1": 1,
@@ -91,7 +91,7 @@
       "other/4": 1,
       "other/5": 1,
       "other/6": 2,
-      "other/7": 3,
+      "other/7": 2,
       "other/8": 2,
       "school": 3,
       "school/7": 2,
@@ -222,17 +222,17 @@
   },
   "bytes": {
     "browser": {
-      "buildings": 923847,
-      "street": 1851090,
-      "ground": 197341,
+      "buildings": 916728,
+      "street": 1851091,
+      "ground": 123190,
       "land": 46436,
       "roads-main": 53905,
       "roads-street": 67895,
       "roads-service": 231186,
-      "addresses": 152898
+      "addresses": 152942
     },
     "blender": {
-      "terrain": 805017,
+      "terrain": 546936,
       "lines": 471206,
       "areas": 1097318
     }

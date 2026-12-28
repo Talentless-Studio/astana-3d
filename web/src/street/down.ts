@@ -13,7 +13,7 @@ import { Eagle } from './birds.ts';
 import { Drive } from './drive.ts';
 import { Hands } from './hands.ts';
 import { type How, Hud } from './hud.ts';
-import { along, KOK_TOBE, type Lift, Lifts, Ride, type Rope } from './lifts.ts';
+import { along, type Lift, Lifts, Ride, type Rope } from './lifts.ts';
 import { sightsOf, swathsOf } from './sights.ts';
 import { lengthOf, namesOf as runNames, Pair, placeOn, RUN, type Run, runAt, Ski } from './ski.ts';
 import type { Address } from './signs.ts';
@@ -96,7 +96,7 @@ const DOORWAY = 24;
 const namesOf = ([ru, kk, en]: [string, string, string]): Names => ({ ru, kk: kk || ru, en: en || ru });
 /** Nearer than this a guide flies over the roofs and not over the map, metres. */
 const HOP = 420;
-/** The light in which an apple is shown: the mountains are worth more by day. */
+/** The light in which an egg is shown: the city is worth more by day. */
 const PLAIN = { time: 'day' } as const;
 /** in the list of rides, after the cable cars */
 const SLOPE: Names = { ru: TEXT.ru.slope, kk: TEXT.kk.slope, en: TEXT.en.slope };
@@ -490,7 +490,7 @@ export class Down {
     }
   }
 
-  /** The way out that is nearest to where somebody has come from; they look at the mountains. */
+  /** The way out that is nearest to where somebody has come from; they look to the south. */
   private door(s: Station, x: number, y: number): { x: number; y: number; heading: number } {
     let best = { x: s.x, y: s.y, heading: 180 };
     let least = Infinity;
@@ -506,12 +506,8 @@ export class Down {
     const stop = (id: string) => this.stops.find((s) => s.id === id) ?? this.stops[0];
     const { page } = this;
     if (deed === 'tour') this.tour();
-    else if (deed === 'fly') void page.travel({ ...stop('republic-square'), heading: 178, pitch: 4 }, { way: 'fly', over: 130 });
-    else if (deed === 'ride') void this.toRide(Math.max(this.ropes.findIndex((r) => KOK_TOBE.test(r.names.ru)), 0));
-    else if (deed === 'ski') void this.toSlope();
-    else if (deed === 'skate') void page.travel(stop('medeu'));
-    else if (deed === 'drive') void page.travel(stop('hotel')).then(() => this.how === 'walk' && this.hands.on && this.takeCar());
-    else this.hud.where('metro');
+    else if (deed === 'fly') void page.travel({ ...stop('khan-shatyr'), heading: 100, pitch: 2 }, { way: 'fly', over: 130 });
+    else void page.travel(stop('opera')).then(() => this.how === 'walk' && this.hands.on && this.takeCar());
   }
 
   // ------------------------------------------------------------ shown around
@@ -706,9 +702,8 @@ export class Down {
     if (next) this.turn = { heading: Math.atan2(next.note.x - at.x, next.note.y - at.y) / RAD, pitch: this.how === 'walk' ? 2 : at.pitch };
   }
 
-  /** Towards the mountains. */
-  face180(): void {
-    this.turn = { heading: 180, pitch: this.how === 'walk' ? 5 : this.mover.at.pitch };
+  north(): void {
+    this.turn = { heading: 0, pitch: this.how === 'walk' ? 5 : this.mover.at.pitch };
   }
 
   private shut(): void {
@@ -851,7 +846,7 @@ export class Down {
     const left = apples.left(at.x, at.y);
     const bearing = (n: Egg) => Math.atan2(n.x - at.x, n.y - at.y) / RAD;
     hud.nearest(left.length ? Math.round(left[0].d) : null, left.length ? turned(at.heading, bearing(left[0].note)) : 0);
-    // whoever walks about is more than an apple: golden, and first
+    // whoever walks about is more than an apple: blue, and first
     const dots = (this.wonders?.around(500) ?? []).filter(({ wonder }) => !this.eggs.found.has(wonder.id)).map(({ wonder, d }) => ({ bearing: bearing(wonder), far: d / 500, wonder: true }));
     hud.radar([...dots.slice(0, 2), ...left.filter((n) => n.d < 500).map(({ note, d }) => ({ bearing: bearing(note), far: d / 500 }))].slice(0, 6));
     if (!guide) this.riddle();

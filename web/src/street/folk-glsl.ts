@@ -377,7 +377,7 @@ void main() {
 #else
   const vec3 SKIN[5] = vec3[5](vec3(0.50, 0.345, 0.260), vec3(0.45, 0.300, 0.218), vec3(0.40, 0.258, 0.182), vec3(0.335, 0.208, 0.142), vec3(0.475, 0.318, 0.232));
   float third = fract(dice * 37.7);
-  bool snow = uGrass.w < 700.0;
+  bool snow = uGrass.w < 400.0;
   // gloves
   if (snow && slot == ${SLOT.skin} && (bone == ${BONE.hand} || bone == ${BONE.hand + 1}) && third < 0.62) slot = ${SLOT.dark};
   if (slot <= ${SLOT.face}) vTone = SKIN[int(fract(dice * 11.3) * 4.99)];
@@ -488,7 +488,7 @@ void main() {
   } else if (vSlot == ${SLOT.shoe}) {
     // soles are white on dark shoes too, but not in winter
     float sole = smoothstep(0.024 + e, 0.024 - e, r.y);
-    body = mix(body, uGrass.w < 700.0 ? vec3(0.012) : mix(vec3(0.42), vec3(0.03), step(0.55, fract(dice * 5.1))), sole);
+    body = mix(body, uGrass.w < 400.0 ? vec3(0.012) : mix(vec3(0.42), vec3(0.03), step(0.55, fract(dice * 5.1))), sole);
     gloss = 0.15;
   } else if (vSlot == ${SLOT.extra}) {
     vec4 a = texture(uNoise, r * vec2(2.0, 2.0) + dice * 5.0);

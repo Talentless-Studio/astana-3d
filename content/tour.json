@@ -1,1 +1,254 @@
-[]
+[
+ {
+  "id": "khan-shatyr",
+  "lat": 51.132073,
+  "lon": 71.406114,
+  "ru": [
+   "Хан Шатыр",
+   "Начинаем у шатра. В нём 150 метров вместе со шпилем, проект сделало бюро Нормана Фостера. Внутри магазины и песчаный пляж, где круглый год плюс 35. Выйдешь оттуда в январе и быстро вспомнишь, где находишься."
+  ],
+  "kk": [
+   "Хан Шатыр",
+   "Шатырдың жанынан бастаймыз. Төбесіндегі сүңгісімен қоса биіктігі 150 метр, жобасын Норман Фостердің бюросы жасаған. Ішінде дүкендер мен құмды жағажай бар, онда жыл бойы 35 градус жылы. Қаңтарда сыртқа шықсаң, қайда жүргенің бірден еске түседі."
+  ],
+  "en": [
+   "Khan Shatyr",
+   "We start at the tent. It is 150 metres high with its spire, designed by Norman Foster’s firm. Inside are shops and a sandy beach where it is plus 35 all year round. Step outside in January and you soon remember where you are."
+  ],
+  "source": [
+   "https://ru.wikipedia.org/wiki/Хан_Шатыр",
+   "Здание спроектировано архитектурным бюро Нормана Фостера. … имеет высоту 150 м (шпиль) … искусственным песчаным пляжем, оснащённый системой климат-контроля поддерживающей температуру +35 градусов круглый год"
+  ]
+ },
+ {
+  "id": "opera",
+  "lat": 51.135129,
+  "lon": 71.408969,
+  "ru": [
+   "Астана Опера",
+   "От шатра до оперы несколько минут пешком. Её открыли в 2013 году, и первой дали казахскую оперу «Биржан и Сара». В фойе высотой 13 метров висит люстра весом 1,6 тонны. Под ней все почему-то идут чуть быстрее."
+  ],
+  "kk": [
+   "Астана Опера",
+   "Шатырдан операға дейін бірнеше минут жаяу жүреміз. Театр 2013 жылы ашылды, ең алғаш «Біржан – Сара» операсы қойылды. Биіктігі 13 метрлік фойеде салмағы 1,6 тонна аспалы шам ілулі тұр. Оның астынан жұрт неге екені белгісіз, тезірек өтеді."
+  ],
+  "en": [
+   "Astana Opera",
+   "The opera is a few minutes’ walk from the tent. It opened in 2013 with the Kazakh opera Birzhan and Sara. A chandelier of 1.6 tonnes hangs in the foyer, which is 13 metres high. For some reason people walk a little faster under it."
+  ],
+  "source": [
+   "https://en.wikipedia.org/wiki/Astana_Opera",
+   "The opera house opened in 2013, the inaugurative representation being the Kazakh opera Birzhan and Sara. … 1.6 ton chandelier hanging in the 13 m high concourse"
+  ]
+ },
+ {
+  "id": "nurzhol",
+  "lat": 51.128255,
+  "lon": 71.420401,
+  "ru": [
+   "Бульвар Нуржол",
+   "Теперь на бульвар Нуржол. Он пешеходный и тянется от шатра за твоей спиной до самой Акорды. Раньше его звали Водно-зелёным. Иди прямо, золотой шар впереди будет понемногу расти."
+  ],
+  "kk": [
+   "Нұржол бульвары",
+   "Енді Нұржол бульварына шығамыз. Бұл жаяу жүргіншілер бульвары, артыңдағы шатырдан Ақордаға дейін созылады. Бұрын оны «Сулы-нулы бульвар» деген. Тура жүре бер, алдағы алтын шар біртіндеп үлкейе береді."
+  ],
+  "en": [
+   "Nurzhol Boulevard",
+   "Now to Nurzhol Boulevard. It is for walkers only and runs from the tent behind you all the way to Ak Orda. It used to be called Green Water Boulevard. Go straight on, and the golden ball ahead will slowly grow."
+  ],
+  "source": [
+   "https://en.wikipedia.org/wiki/Nurzhol_Boulevard",
+   "formerly known as Green Water Boulevard … is a pedestrian zone … The boulevard runs from the President's residence Ak Orda to the marquee-shaped Khan Shatyr Entertainment Center"
+  ]
+ },
+ {
+  "id": "bayterek",
+  "lat": 51.12839,
+  "lon": 71.428829,
+  "ru": [
+   "Байтерек",
+   "Вот и шар. Высота Байтерека 97 метров, в честь 1997 года, когда сюда из Алматы переехала столица. В сказке птица Самрук раз в год откладывает на верхушке этого дерева золотое яйцо. Здесь внутрь яйца можно подняться."
+  ],
+  "kk": [
+   "Бәйтерек",
+   "Міне, шарға да жеттік. Бәйтеректің биіктігі 97 метр, бұл астана Алматыдан осында көшкен 1997 жылды білдіреді. Ертегіде Самұрық құс жылына бір рет осы ағаштың басына алтын жұмыртқа салады. Мұнда сол жұмыртқаның ішіне көтерілуге болады."
+  ],
+  "en": [
+   "Bayterek",
+   "Here is the ball. Bayterek is 97 metres high, for 1997, the year the capital moved here from Almaty. In the tale the bird Samruk lays a golden egg at the top of this tree once a year. Here you can go up inside the egg."
+  ],
+  "source": [
+   "https://ru.wikipedia.org/wiki/Байтерек_(монумент)",
+   "Высота конструкции «Байтерека» — 97 м, что символизирует год переноса столицы Казахстана из Алматы в Акмолу. … дерево Байтерек, на вершине которого птица Самрук один раз в год откладывает золотое яйцо"
+  ]
+ },
+ {
+  "id": "ak-orda",
+  "lat": 51.1258,
+  "lon": 71.444541,
+  "ru": [
+   "Акорда",
+   "Бульвар упирается в Акорду. Со шпилем она 80 метров, наверху солнце с 32 лучами, а под ним степной орёл. Президент здесь работает, но не живёт. Обойдём её и перейдём на другой берег Ишима."
+  ],
+  "kk": [
+   "Ақорда",
+   "Бульвар Ақордаға келіп тіреледі. Сүңгісімен қоса биіктігі 80 метр, төбесінде 32 шұғылалы күн, оның астында дала қыраны бар. Президент мұнда тұрмайды, жұмыс істейді. Енді оны айналып өтіп, Есілдің арғы жағына шығамыз."
+  ],
+  "en": [
+   "Ak Orda",
+   "The boulevard ends at Ak Orda. It is 80 metres high with its spire, and on top is a sun with 32 rays and a steppe eagle below it. The president works here but does not live here. We go round it and cross the Ishim."
+  ],
+  "source": [
+   "https://en.wikipedia.org/wiki/Ak_Orda_Presidential_Palace",
+   "it is not the president’s place of residence. … a sun with 32 rays at its apex, and also includes a steppe eagle flying beneath the sun. … The building's height (including the spire) is 80 meters."
+  ]
+ },
+ {
+  "id": "peace-palace",
+  "lat": 51.122453,
+  "lon": 71.461823,
+  "ru": [
+   "Дворец мира и согласия",
+   "За рекой стоит пирамида, её тоже придумал Фостер. Построили за 13 месяцев, в высоту она 62 метра. Под самой верхушкой витраж, на нём 130 голубей. Пересчитать снизу пока никому не удобно."
+  ],
+  "kk": [
+   "Бейбітшілік және келісім сарайы",
+   "Өзеннің арғы бетінде пирамида тұр, мұны да Фостер ойлап тапқан. 13 айда салынған, биіктігі 62 метр. Дәл төбесіндегі витражда 130 көгершін бейнеленген. Төменнен санап шығу оңай емес."
+  ],
+  "en": [
+   "Palace of Peace and Reconciliation",
+   "Across the river stands a pyramid, also by Foster. It took 13 months to build and is 62 metres high. Right at the top is stained glass with 130 doves. Counting them from down here is not easy."
+  ],
+  "source": [
+   "https://ru.wikipedia.org/wiki/Дворец_мира_и_согласия",
+   "Автором проекта здания является известный британский архитектор Норман Роберт Фостер. … за 13 месяцев. … Высота пирамиды составляет 62 м … изображены 130 голубей"
+  ]
+ },
+ {
+  "id": "kazakh-eli",
+  "lat": 51.1229,
+  "lon": 71.471093,
+  "ru": [
+   "Қазақ елі",
+   "От пирамиды выходим на площадь Независимости, к стеле «Қазақ елі». В ней 91 метр, потому что независимость пришла в 1991 году. Наверху та самая птица Самрук. Её яйцо мы видели на другом берегу."
+  ],
+  "kk": [
+   "Қазақ елі",
+   "Пирамидадан Тәуелсіздік алаңына, «Қазақ елі» стеласына шығамыз. Биіктігі 91 метр, өйткені ел 1991 жылы тәуелсіздік алған. Басында сол баяғы Самұрық құс отыр. Оның жұмыртқасын арғы жағалауда көргенбіз."
+  ],
+  "en": [
+   "Kazakh Eli",
+   "From the pyramid we come out on Independence Square, to the Kazakh Eli column. It is 91 metres high because independence came in 1991. On top sits the same bird, Samruk. We saw its egg on the other bank."
+  ],
+  "source": [
+   "https://informburo.kz/stati/piramida-xan-satyr-i-centralnaia-mecet-rasskazyvaem-o-glavnyx-simvolax-stolicy",
+   "в центре которого возвышается стела высотой 91 метр. Такая высота стелы неслучайна, она указывает на год, когда Казахстан обрёл независимость (1991-й). На вершине стелы мифическая птица Самрук"
+  ]
+ },
+ {
+  "id": "hazret-sultan",
+  "lat": 51.123798,
+  "lon": 71.472194,
+  "ru": [
+   "Хазрет Султан",
+   "Поверни голову, и увидишь мечеть Хазрет Султан. По углам четыре минарета по 77 метров. Внутри хватает места пяти тысячам человек, а в праздники до десяти тысяч. Отсюда поедем на юг, пешком будет далеко."
+  ],
+  "kk": [
+   "Әзірет Сұлтан",
+   "Бұрылып қарасаң, Әзірет Сұлтан мешітін көресің. Төрт бұрышында биіктігі 77 метрлік төрт мұнара бар. Ішіне бес мың адам сыяды, мереке күндері он мыңға дейін барады. Енді оңтүстікке қарай көлікпен жүреміз, жаяу алыс."
+  ],
+  "en": [
+   "Hazret Sultan",
+   "Turn your head and you will see the Hazret Sultan mosque. Four minarets, 77 metres each, stand at its corners. It has room for five thousand people, and up to ten thousand on holidays. From here we ride south, it is too far to walk."
+  ],
+  "source": [
+   "https://ru.wikipedia.org/wiki/Хазрет_Султан_(мечеть)",
+   "Она может вместить пять тысяч молящихся, а в праздничные дни — до 10 тысяч человек. … В углах мечети размещено 4 минарета высотой 77 м."
+  ]
+ },
+ {
+  "id": "nur-alem",
+  "lat": 51.090816,
+  "lon": 71.416127,
+  "ru": [
+   "Нур Алем",
+   "Приехали к ещё одному шару, он стеклянный и диаметром 80 метров. Его построили к выставке ЭКСПО-2017, она шла с 10 июня по 10 сентября. Потом внутри был музей энергии будущего, а с 2025 года там центр искусственного интеллекта."
+  ],
+  "kk": [
+   "Нұр Әлем",
+   "Тағы бір шарға келдік, мұнысы шыныдан, диаметрі 80 метр. Ол ЭКСПО-2017 көрмесіне салынған, көрме 10 маусымнан 10 қыркүйекке дейін өтті. Кейін ішінде болашақ энергия музейі болды, ал 2025 жылдан бері жасанды интеллект орталығы жұмыс істейді."
+  ],
+  "en": [
+   "Nur Alem",
+   "Here is another ball, a glass one, 80 metres across. It was built for EXPO 2017, which ran from 10 June to 10 September. After that it held a museum of future energy, and since 2025 it has been a centre for artificial intelligence."
+  ],
+  "source": [
+   "https://welcome.kz/en/info-cities/astana/nur-alem-museum",
+   "The EXPO-2017 exhibition was held in Astana from June 10 to September 10, 2017 … The building has a diameter of 80 meters … In 2025, the Museum of Future Energy closed, and the Nur Alem sphere received a new purpose. The building was transformed into the AlemAI international artificial intelligence center"
+  ]
+ },
+ {
+  "id": "main-mosque",
+  "lat": 51.074366,
+  "lon": 71.41285,
+  "ru": [
+   "Мечеть «Нурсултан»",
+   "Ещё южнее стоит самая большая мечеть Центральной Азии. С 4 июля 2026 года она называется «Нурсултан». Купол поднимается на 83,2 метра, минареты на 130. В один из них пускают, наверх идёт лифт, и оттуда видно весь наш путь."
+  ],
+  "kk": [
+   "«Нұрсұлтан» мешіті",
+   "Одан әрі оңтүстікте Орталық Азиядағы ең үлкен мешіт тұр. 2026 жылғы 4 шілдеден бері ол «Нұрсұлтан» деп аталады. Күмбезінің биіктігі 83,2 метр, мұнаралары 130 метр. Біреуіне лифтімен көтеріліп, жүріп өткен жолымызды жоғарыдан көруге болады."
+  ],
+  "en": [
+   "Nursultan Mosque",
+   "Further south stands the largest mosque in Central Asia. Since 4 July 2026 it has been called Nursultan. The dome rises to 83.2 metres and the minarets to 130. One of them is open, with a lift, and you can look back over our route from the top."
+  ],
+  "source": [
+   "https://en.wikipedia.org/wiki/Astana_Grand_Mosque",
+   "It is the largest mosque in Central Asia … On 4 July 2026, the mosque was officially named \"Nursultan Mosque\". … The height of the dome is 83.2 metres (273 ft) … minarets are 130 metres (430 ft) … One of the towers in the left wing has been opened to the public. Guests can take an elevator up and admire the view of the city."
+  ]
+ },
+ {
+  "id": "embankment",
+  "lat": 51.157603,
+  "lon": 71.426684,
+  "ru": [
+   "Набережная Ишима",
+   "Возвращаемся к реке, теперь на правый берег. Ишим делит столицу на две непохожие части. Шатёр, шар и бульвар остались на той стороне. На этой ещё попадаются деревянные дома, и до старой площади уже недалеко."
+  ],
+  "kk": [
+   "Есіл жағалауы",
+   "Өзенге қайта оралдық, бұл жолы оң жағалаудамыз. Есіл астананы бір-біріне ұқсамайтын екі бөлікке бөледі. Шатыр, шар мен бульвар арғы бетте қалды. Мұнда әлі ағаш үйлер кездеседі, ескі алаңға да таяп қалдық."
+  ],
+  "en": [
+   "The Ishim embankment",
+   "We are back at the river, now on the right bank. The Ishim divides the capital into two parts that look nothing alike. The tent, the ball and the boulevard are over there. On this side you still come across wooden houses, and the old square is close."
+  ],
+  "source": [
+   "https://ru.sputnik.kz/20190118/astana-levy-pravy-berega-8908681.html",
+   "Деревянные домики и лазурные небоскребы – разные берега Астаны … Река Ишим делит казахстанскую столицу на две части – удивительно не похожих друг на друга, но объединенных общей судьбой."
+  ]
+ },
+ {
+  "id": "old-centre",
+  "lat": 51.165243,
+  "lon": 71.420964,
+  "ru": [
+   "Старая площадь",
+   "Последняя остановка, площадь у акимата. Здесь можно было ни разу не переехать и пожить в Акмолинске, Целинограде, Акмоле, Астане, Нур-Султане и снова в Астане. Дальше гуляй сам, город теперь знаешь."
+  ],
+  "kk": [
+   "Ескі алаң",
+   "Соңғы аялдама, әкімдік алдындағы алаң. Осы маңда бір үйден көшпей-ақ Акмолинскіде, Целиноградта, Ақмолада, Астанада, Нұр-Сұлтанда және қайтадан Астанада тұрып шығуға болатын еді. Ары қарай өзің қыдыр, қаланы енді білесің."
+  ],
+  "en": [
+   "The old square",
+   "The last stop, the square by the city hall. You could stay in one flat here and still live in Akmolinsk, Tselinograd, Akmola, Astana, Nur-Sultan and Astana again. From here you are on your own, and you know the city now."
+  ],
+  "source": [
+   "https://ru.wikipedia.org/wiki/История_Астаны",
+   "В 1832 году поселение получило статус города и название Акмолинск. … В 1961 году город был переименован в Целиноград. … название города было изменено на историческое Акмола … в 1998 году город был переименован в Астану («столица»). С 2019 по 2022 год город назывался Нур-Султан"
+  ]
+ }
+]

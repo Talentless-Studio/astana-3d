@@ -68,8 +68,8 @@ export interface Mark {
   mesh?: Mesh;
 }
 
-/** On the ridge of Kok-Tobe, off the paths, with the whole city in front of the door. */
-const YURT: Mark = { id: 'yurt', names: { kk: '', ru: '', en: '' }, x: 2468, y: -742, height: 7.2, radius: 5, heading: 184, ids: [] };
+/** On the steppe at the edge of the botanical garden, off the paths, with the towers of the city in front of the door. */
+const YURT: Mark = { id: 'yurt', names: { kk: '', ru: '', en: '' }, x: -969, y: -2462, height: 7.2, radius: 5, heading: 184, ids: [] };
 
 interface Tile {
   info: TileInfo;
@@ -276,14 +276,16 @@ export class City {
     const flat = Math.hypot(l.sun[0], l.sun[1]) || 1;
     const late = Math.min(Math.max((-0.19 - l.sun[2]) / 0.1, 0), 1);
     u.uDusk.value.set((l.sun[0] / flat) * (1 - late) - 0.94 * late, (l.sun[1] / flat) * (1 - late) - 0.34 * late).normalize();
-    // between houses more light comes from the sky and from the walls around than on a mountain
+    // between houses more light comes from the sky and from the walls around than on the steppe
     u.uUp.value.set(...l.up).multiplyScalar(1 + 0.4 * walk);
     u.uDown.value.set(...l.down);
     u.uCloud.value.x = l.cover;
     u.uCloud.value.w = l.stars;
     u.uCloudLit.value.set(...l.cloudLit);
     u.uCloudDark.value.set(...l.cloudDark);
-    u.uAir.value.set(l.haze, l.fog, 1080, l.wet);
+    // from above a blizzard is a veil over the city; from inside it is a wall
+    const veil = l.flakes * (1 - walk);
+    u.uAir.value.set(l.haze, l.fog + (Math.min(l.fog, 0.0011) - l.fog) * veil, 580, l.wet);
     u.uLeaf.value.set(...g.leaf, g.leaves);
     u.uLeaf2.value.set(...g.leaf2, g.bloom);
     u.uGrass.value.set(...g.grass, g.snowLine);

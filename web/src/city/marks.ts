@@ -161,7 +161,7 @@ void main() {
 `;
 
 /** Kinds of light: 0 steady, 1 windows, 2 the moving light of the TV tower, 3 aviation beacon, 4 fire, 5 none: the ground that came with the model, 6 none: snow that melts in spring */
-export const lightKind = (id: string, slot: string): number => (id === 'yurt' ? (slot === 'window_lit' ? 4 : slot === 'snow' ? 6 : 0) : slot === 'window_lit' ? 1 : id === 'koktobe_tower' && (slot === 'led' || slot === 'floodlit') ? 2 : slot === 'beacon' ? 3 : slot === 'ground' ? 5 : 0);
+export const lightKind = (id: string, slot: string): number => (id === 'yurt' ? (slot === 'window_lit' ? 4 : slot === 'snow' ? 6 : 0) : slot === 'window_lit' ? 1 : (slot === 'led' || (slot === 'floodlit' && id === 'bayterek')) ? 2 : slot === 'beacon' ? 3 : slot === 'ground' ? 5 : 0);
 
 export const MARK_FRAGMENT = /* glsl */ `
 in vec3 vPos;
@@ -182,7 +182,7 @@ void main() {
   float white = snowAt(vPos.z, 0.5);
   float trodden = smoothstep(-0.12, 0.12, 0.15 + (texture(uNoise, vPos.xy / 1.9).w - 0.5) * 0.35 + (texture(uNoise, vPos.xy / 7.3 + 0.4).w - 0.5) * 0.55);
   if (vGlow.a > 5.5) base = mix(vec3(0.03), base, white); // snow on a roof
-  else if (vGlow.a > 4.5) base = mix(mix(uGrass.rgb * 1.1, base, white), cityFloor(), cityAt(vPos.xy, around.a));
+  else if (vGlow.a > 4.5) base = mix(mix(uGrass.rgb * 0.95, lawnGreen(), uLeaf.a * 0.75) * (0.8 + 0.4 * texture(uNoise, vPos.xy / 23.0).w), base, white); // a mound is mown, whatever lies around it
   else {
     // It snows on models too. Ice, glass and gilding stay clean, terraces are trodden like the pavements around them, and nothing hangs from a ceiling.
     float lies = white * smoothstep(0.80, 0.96, n.z) * smoothstep(0.26, 0.40, vColour.a) * mix(trodden, 1.0, smoothstep(2.5, 4.5, v)) * step(dot(look, n), 0.0);

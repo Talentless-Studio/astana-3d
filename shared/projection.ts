@@ -1,11 +1,11 @@
 /**
  * Local metric coordinates: a transverse Mercator on WGS84 whose central meridian runs
- * through the origin, scale 1, false origin at Republic Square. X is metres east, Y metres
+ * through the origin, scale 1, false origin at Baiterek. X is metres east, Y metres
  * north. The projection is conformal, so right angles of buildings stay right; the scale
  * error at 35 km from the meridian is 1.5e-5 (half a metre).
  *
  * Krueger's series to n^3: 0.3 mm off at worst on this map.
- * blender/import_almaty.py carries the same formulas; tests/projection.test.ts holds the
+ * blender/import_astana.py carries the same formulas; tests/projection.test.ts holds the
  * shared reference values.
  */
 export const ORIGIN = { lat: 51.1283, lon: 71.4304 } as const;

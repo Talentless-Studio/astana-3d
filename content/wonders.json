@@ -1,1 +1,375 @@
-[]
+[
+  {
+    "id": "saiga",
+    "at": [
+      -713,
+      188
+    ],
+    "when": {
+      "time": "day"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "Днём на бульваре Нуржол кто-то постоянно опаздывает. Бежит так, что рога заносит на поворотах.",
+      "kk": "Күндіз Нұржол бульварында біреу үнемі кешігіп жүреді. Бұрылыста мүйізі қисайып кететіндей жүгіреді.",
+      "en": "By day somebody is always late on Nurzhol boulevard. He runs so fast that his horns lean in the turns."
+    },
+    "ru": [
+      "Сайгак опаздывает",
+      "От Хан Шатыра до Байтерека пешком с полчаса. Сайгак разгоняется до 80 километров в час, ему хватило бы полутора минут. Поэтому выходит он впритык. И каждый раз опаздывает: по дороге газоны."
+    ],
+    "kk": [
+      "Киік кешігіп барады",
+      "Хан Шатырдан Бәйтерекке дейін жаяу жарты сағаттай. Киік сағатына 80 шақырымға дейін жүгіреді, оған бір жарым минут жетер еді. Сондықтан тура уақытында ғана шығады. Бәрібір кешігеді: жол бойы көгал."
+    ],
+    "en": [
+      "The saiga is late",
+      "It is half an hour on foot from Khan Shatyr to Baiterek. A saiga runs at up to 80 kilometres an hour, so a minute and a half would do. That is why he leaves at the last moment. And he is late every time: there are lawns on the way."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Сайгак",
+      "Сайгаки бегут иноходью, развивая скорость до 80 км в час"
+    ]
+  },
+  {
+    "id": "golden",
+    "at": [
+      2660,
+      -1177
+    ],
+    "when": {
+      "time": "night"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "Ночью у Национального музея кто-то звенит на ходу. Охрана делает вид, что это ветер.",
+      "kk": "Түнде Ұлттық музейдің жанында біреу сыңғырлап жүреді. Күзет оны жел деп ойлаған болады.",
+      "en": "At night somebody jingles as he walks by the National Museum. The guards pretend it is the wind."
+    },
+    "ru": [
+      "Экспонат вышел подышать",
+      "Днём Золотой человек стоит в Зале золота Национального музея, и все его фотографируют. Ночью он выходит пройтись, пока никто не просит улыбнуться. На рассвете вернётся. В музее пересчитают золото и ничего не заметят."
+    ],
+    "kk": [
+      "Жәдігер далаға шықты",
+      "Күндіз Алтын адам Ұлттық музейдің Алтын залында тұрады, бәрі оны суретке түсіреді. Түнде ешкім «күліңізші» демей тұрғанда, серуендеп қайтады. Таң ата орнына барады. Музейде алтынды санап шығады да, ештеңе байқамайды."
+    ],
+    "en": [
+      "Out for some air",
+      "By day the Golden Man stands in the Hall of Gold of the National Museum and everybody takes his picture. At night he goes for a walk while nobody asks him to smile. He will be back at dawn. The museum will count its gold and notice nothing."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Национальный_музей_Республики_Казахстан",
+      "Зал золота демонстрирует золотые изделия древних кочевников Казахстана — уникальные находки археологических раскопок. Это найденный на Иссыкском кургане «Золотой человек»"
+    ]
+  },
+  {
+    "id": "yurt",
+    "at": [
+      -969,
+      -2462
+    ],
+    "show": {
+      "season": "winter",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "В Ботаническом саду поставили чёрную юрту. Садовники думают друг на друга.",
+      "kk": "Ботаникалық бақта қара киіз үй тігілген. Бағбандар бір-біріне сілтейді.",
+      "en": "There is a black yurt in the Botanical Garden. The gardeners suspect each other."
+    },
+    "ru": [
+      "Юрта Түн",
+      "Юрту ставят всей семьёй, и уходит на это час. Түн управилась одна, ночью, когда сад закрыли. Зачем ей сад, не говорит. По ночам здесь тихо и видно, у кого в городе ещё горит свет."
+    ],
+    "kk": [
+      "Түннің киіз үйі",
+      "Киіз үйді бүкіл отбасы бір сағатта тігеді. Түн бақ жабылған соң, түнде жалғыз өзі тігіп алды. Бақ неге керек екенін айтпайды. Түнде мұнда тыныш, әрі қалада кімнің шамы әлі сөнбегені көрініп тұрады."
+    ],
+    "en": [
+      "The yurt of Tün",
+      "A whole family puts up a yurt in an hour. Tün did it alone, at night, after the garden had closed. She does not say what she wants with a garden. It is quiet here at night, and one can see who in the city still has a light on."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Юрта",
+      "Она быстро собирается и легко разбирается силами одной семьи в течение одного часа"
+    ]
+  },
+  {
+    "id": "tulpar",
+    "at": [
+      2846,
+      -527
+    ],
+    "when": {
+      "time": "dawn"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "На рассвете вокруг стелы «Қазақ елі» летает кто-то покрупнее голубя.",
+      "kk": "Таң ата «Қазақ елі» стеласын көгершіннен үлкенірек біреу айналып ұшады.",
+      "en": "At dawn something rather larger than a pigeon flies around the Kazakh Eli column."
+    },
+    "ru": [
+      "Тулпар и птица",
+      "В сказках крылатый конь мгновенно попадает куда захочет. А этот каждое утро кружит над одной и той же площадью. На верхушке стелы сидит птица Самрук. Она пока делает вид, что не замечает."
+    ],
+    "kk": [
+      "Тұлпар мен құс",
+      "Ертегіде қанатты ат қалаған жеріне қас қаққанша жетеді. Ал мынау күн сайын таңертең бір алаңды ғана айналып ұшады. Стеланың басында Самұрық құс отыр. Ол әзірге байқамаған болып тұр."
+    ],
+    "en": [
+      "The winged horse and the bird",
+      "In the tales a tulpar, a winged horse, gets anywhere he likes in an instant. This one circles over the same square every morning. The bird Samruk sits on top of the column. So far she pretends not to notice."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Тулпар",
+      "Как птица, он имел крылья и мог мгновенно переместиться в любое другое место"
+    ]
+  },
+  {
+    "id": "apa",
+    "at": [
+      -1639,
+      396
+    ],
+    "when": {
+      "time": "day"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "У входа в Хан Шатыр стоит та, мимо кого голодным не пройти.",
+      "kk": "Хан Шатырдың алдында бір кісі тұр, оның жанынан аш өту мүмкін емес.",
+      "en": "Somebody stands before Khan Shatyr, and nobody gets past her hungry."
+    },
+    "ru": [
+      "Апа и пляж",
+      "В шатре за её спиной песчаный пляж и круглый год плюс 35. Апа сходила, посмотрела и вышла: люди лежат, и никто не ест. Теперь она встречает всех на улице с баурсаками. Отказаться можно, но пока ни у кого не вышло."
+    ],
+    "kk": [
+      "Апа мен жағажай",
+      "Артындағы шатырдың ішінде құмды жағажай бар, жыл бойы 35 градус жылы. Апа кіріп көрді де, қайта шықты: жұрт жатыр, ешкім тамақ ішпейді. Енді бәрін далада бауырсақпен қарсы алады. Бас тартуға болады, бірақ әзірге ешкімнің қолынан келген жоқ."
+    ],
+    "en": [
+      "Apa and the beach",
+      "In the tent behind her there is a sandy beach, and it is 35 degrees all year. Apa, which is Kazakh for grandmother, went in, had a look and came out again: people lie about and nobody eats. Now she meets everyone outside with baursaks. You may refuse, though nobody has managed it yet."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Хан_Шатыр",
+      "искусственным песчаным пляжем, оснащённый системой климат-контроля поддерживающей температуру +35 градусов круглый год"
+    ]
+  },
+  {
+    "id": "cosmonaut",
+    "at": [
+      -1021,
+      -4204
+    ],
+    "when": {
+      "time": "day"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "Возле стеклянного шара кто-то в скафандре ищет, где тут люк.",
+      "kk": "Шыны шардың жанында скафандр киген біреу люкті іздеп жүр.",
+      "en": "By the glass ball somebody in a spacesuit is looking for the hatch."
+    },
+    "ru": [
+      "Не та капсула",
+      "Космонавт приземлился в степи и пошёл искать свою капсулу. Круглая, блестит, вроде она. Подошёл ближе, а в ней 80 метров в диаметре. Теперь ищет люк и вспоминает, была ли она такой большой с утра."
+    ],
+    "kk": [
+      "Басқа капсула",
+      "Ғарышкер далаға қонып, капсуласын іздеп кетті. Дөңгелек, жылтырайды, сол сияқты. Жақындап келсе, диаметрі 80 метр екен. Енді люгін іздеп, таңертең де осындай үлкен бе еді деп ойланып тұр."
+    ],
+    "en": [
+      "The wrong capsule",
+      "The cosmonaut landed in the steppe and went to look for his capsule. Round, shiny, this must be it. He came closer, and it was 80 metres across. Now he is looking for the hatch and trying to remember whether it was this big in the morning."
+    ],
+    "source": [
+      "https://welcome.kz/en/info-cities/astana/nur-alem-museum",
+      "The building has a diameter of 80 meters"
+    ]
+  },
+  {
+    "id": "bars",
+    "at": [
+      -2536,
+      -2040
+    ],
+    "when": {
+      "time": "day"
+    },
+    "show": {
+      "season": "winter",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "У ледовой арены сидит болельщик, который ни разу не крикнул. Хвост у него почти с него самого.",
+      "kk": "Мұз аренасының жанында бір рет те айқайламаған жанкүйер отыр. Құйрығы өзімен бірдей дерлік.",
+      "en": "A fan who has never once shouted sits by the ice arena. His tail is almost as long as he is."
+    },
+    "ru": [
+      "Болеет молча",
+      "Барыс по-казахски и есть снежный барс, так что к «Барыс Арене» он ходит как к себе домой. Одна беда: рычать снежные барсы не умеют, гортань не та. Поэтому болеет хвостом. Подойдёшь близко, пересядет."
+    ],
+    "kk": [
+      "Үнсіз жанкүйер",
+      "Барыс Аренаға барыс өз үйіндей келеді. Бір өкініштісі, қар барысы ақыра алмайды, көмейі басқаша. Сондықтан құйрығымен жанкүйер болады. Тым жақындасаң, басқа жерге барып отырады."
+    ],
+    "en": [
+      "The silent fan",
+      "Barys is Kazakh for snow leopard, so he comes to the Barys Arena as if it were his own. There is one trouble: snow leopards cannot roar, their throats are not made for it. So he cheers with his tail. Come too near and he will find another seat."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Снежный_барс",
+      "Снежный барс, в отличие от других больших кошек, не может рычать"
+    ]
+  },
+  {
+    "id": "saucer",
+    "at": [
+      -1028,
+      -4165
+    ],
+    "when": {
+      "time": "night"
+    },
+    "show": {
+      "season": "winter",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "Зимней ночью к стеклянному шару прилетают родственники. Мигают издалека.",
+      "kk": "Қысқы түнде шыны шарға туыстары ұшып келеді. Алыстан жыпылықтайды.",
+      "en": "On a winter night the glass ball has relatives flying in. They blink from afar."
+    },
+    "ru": [
+      "Приняли за своего",
+      "Сверху Нур Алем похож на их корабль, только очень большой. Сели познакомиться. Шар молчит. Зато рядом нашёлся баран, он отвечает на любой вопрос. Правда, одинаково. Его решили взять с собой переводчиком."
+    ],
+    "kk": [
+      "Өзіміздікі деп қалды",
+      "Жоғарыдан қарағанда Нұр Әлем олардың кемесіне ұқсайды, тек өте үлкен. Танысайық деп қонды. Шар үндемейді. Есесіне жақын жерден қошқар табылды, ол кез келген сұраққа жауап береді. Рас, жауабы біреу-ақ. Оны аудармашы қылып ала кетпек болды."
+    ],
+    "en": [
+      "Taken for one of theirs",
+      "From above Nur Alem looks like one of their ships, only very large. They landed to say hello. The ball keeps silent. But there was a ram nearby, and he answers every question, if always in the same way. They decided to take him along as an interpreter."
+    ],
+    "source": "own joke"
+  },
+  {
+    "id": "monster",
+    "at": [
+      -480,
+      3440
+    ],
+    "when": {
+      "time": "evening",
+      "season": "summer"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear",
+      "time": "evening"
+    },
+    "riddle": {
+      "ru": "Летним вечером посмотри на Ишим у старого центра. Кто-то никак не выберет берег.",
+      "kk": "Жазғы кеште ескі орталықтағы Есілге қара. Біреу жағасын таңдай алмай жүр.",
+      "en": "On a summer evening look at the Ishim by the old centre. Somebody cannot make up her mind about the banks."
+    },
+    "ru": [
+      "Есилька",
+      "Живёт в Ишиме и всплывает тёплыми вечерами. Посмотрит на левый берег, там высоко и дует. Посмотрит на правый, там дворы и тополя. Так и плавает посередине. Горожане её понимают: сами переезжали по два раза."
+    ],
+    "kk": [
+      "Есілжан",
+      "Есілде тұрады, жылы кештерде су бетіне шығады. Сол жағалауға қарайды: биік әрі желді. Оң жағалауға қарайды: аулалар мен теректер. Сөйтіп ортада жүзіп жүр. Қала тұрғындары оны түсінеді, өздері де екі рет көшкен."
+    ],
+    "en": [
+      "Yessilka",
+      "She lives in the Ishim, or Yessil in Kazakh, and comes up on warm evenings. She looks at the left bank: tall and windy. She looks at the right one: yards and poplars. So she keeps to the middle. The people here understand, they have moved twice themselves."
+    ],
+    "source": "own joke"
+  },
+  {
+    "id": "caravan",
+    "at": [
+      4023,
+      -1102
+    ],
+    "when": {
+      "time": "dawn"
+    },
+    "show": {
+      "season": "summer",
+      "weather": "clear"
+    },
+    "riddle": {
+      "ru": "На рассвете там, где кончается город, звенит колокольчик. Кто-то ищет Целиноград.",
+      "kk": "Таң ата қала біткен жерде қоңырау сыңғырлайды. Біреу Целиноградты іздеп жүр.",
+      "en": "At dawn a bell rings where the city ends. Somebody is looking for Tselinograd."
+    },
+    "ru": [
+      "Адрес устарел",
+      "Караван вышел в Целиноград. Пока шли, город стал Акмолой, Астаной, Нур-Султаном и снова Астаной. Теперь никто не может показать им дорогу. Белый верблюд спокоен: везут они курт, а курт подождёт."
+    ],
+    "kk": [
+      "Мекенжай ескірген",
+      "Керуен Целиноградқа шыққан. Жолда жүргенде қала Ақмола, Астана, Нұр-Сұлтан, сосын қайтадан Астана болды. Енді ешкім жол көрсете алмайды. Ақ түйе сабырлы: артқандары құрт, ал құрт күте береді."
+    ],
+    "en": [
+      "An old address",
+      "The caravan set out for Tselinograd. While it was on its way the city became Akmola, Astana, Nur-Sultan and Astana again. Now nobody can show them the road. The white camel is calm: they carry kurt, dried curd, and kurt can wait."
+    ],
+    "source": [
+      "https://ru.wikipedia.org/wiki/Астана",
+      "20 марта 1961 года Акмолинск переименован в Целиноград … 6 июля 1992 года город переименован по историческому названию в Акмолу. 6 мая 1998 года … город Акмола был переименован в город Астана"
+    ]
+  },
+  {
+    "id": "salute",
+    "at": [
+      130,
+      -32
+    ],
+    "show": {
+      "season": "winter",
+      "weather": "clear",
+      "time": "night"
+    },
+    "riddle": {
+      "ru": "Набери в поиске, как по-казахски называется большой праздник на всю родню. И смотри на Байтерек.",
+      "kk": "Бүкіл туыс жиналатын үлкен қуаныш қалай аталады? Іздеуге жазып, Бәйтерекке қара.",
+      "en": "Type into the search what Kazakhs call a big feast for all the relatives. Then watch Baiterek."
+    },
+    "ru": [
+      "Той услышали",
+      "Слово «той» здесь слышно даже сквозь ветер. Салют уже запустили, стол накрывают, тамада ищет тебя глазами. Придумай пожелание сейчас. Коротким не отделаешься."
+    ],
+    "kk": [
+      "Той дегенді естіді",
+      "«Той» деген сөз мұнда желдің ішінде де естіледі. Отшашу атылып жатыр, дастархан жайылып жатыр, асаба көзімен сені іздеп тұр. Тілегіңді қазірден ойла. Қысқасымен құтылмайсың."
+    ],
+    "en": [
+      "They heard “toi”",
+      "“Toi” means a feast, and here it is heard even through the wind. The fireworks are up, the table is being laid, and the host is looking around for you. Think of a toast now. A short one will not do."
+    ],
+    "source": "own joke"
+  }
+]

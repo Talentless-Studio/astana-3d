@@ -1,11 +1,11 @@
 /**
  * A whole visit by the interface alone, on a phone and on a laptop at once: a house and its door, on foot, as an eagle, by car,
- * on skis, in a cable car, the metro, the tour, the easter eggs, weather, sound, a photo. Says what went wrong and then ends with 1.
+ * the tour, the easter eggs, weather, sound, a photo. Says what went wrong and then ends with 1.
  * Takes about a minute. Needs `npm run build` and a running `npm run preview`, or the live page, and a browser with a debugging port, see tab.ts.
  *
  *   node scripts/visit.ts [--port 9222] [--page http://127.0.0.1:5184/] [--only phone] [--calm] [--pictures folder]
  *
- * --only: one screen or one part (house, rides, sky, eggs); --calm: as somebody who asked for less motion; --pictures: what it looked like.
+ * --only: one screen or one part (house, tour, sky, eggs); --calm: as somebody who asked for less motion; --pictures: what it looked like.
  * The other languages: --page http://127.0.0.1:5184/kk/
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -157,7 +157,7 @@ class Visitor {
   }
 }
 
-const ABAY = '#43.2433,76.9575,2,100,4,walk,t16,summer';
+const STREET = '#51.1702,71.4200,2,180,4,walk,t16,summer';
 
 /** where a visitor comes in, and what they do there */
 const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
@@ -167,7 +167,7 @@ const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
       await v.until("document.querySelector('#count').textContent", 3500);
       await v.look('the map');
       await v.press('#q', 300);
-      await v.type('жандосова 58');
+      await v.type('кенесары 40');
       await v.until(shown('#hits li'), 400);
       await v.look('answers');
       await v.press('#hits li');
@@ -193,24 +193,11 @@ const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
       await v.look('the list of places');
     },
   ],
-  rides: [
-    ABAY,
+  tour: [
+    STREET,
     async (v) => {
       await v.until(OUT, 3500);
-      await v.look('Abay');
-      await v.place('[data-part=rides] li:last-child button', shown('#pace'), 4500);
-      await v.ahead(3000, 5);
-      await v.look('skis');
-      await v.moves('ski');
-      await v.place('[data-part=rides] li:first-child button', shown('#offer'), 9000);
-      await v.look('a cable car');
-      await v.moves('ride');
-      await v.press('#offer', 5000);
-      await v.look('out of the cabin');
-      await v.moves('walk');
-      await v.place('[data-part=metro] li:nth-child(5) button', OUT, 5000);
-      await v.look('the metro');
-      await v.is(shown('#offer'), 'no way down to the trains');
+      await v.look('the street');
       await v.place('#tour', LED, 1000);
       await v.look('the tour');
       await v.press('#guide-next', 2500);
@@ -221,7 +208,7 @@ const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
     },
   ],
   sky: [
-    ABAY,
+    STREET,
     async (v) => {
       const sky = async (season: string, weather: string, hour: number) => {
         await v.press('#to-weather', 600);
@@ -241,7 +228,7 @@ const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
       await v.is(shown('#to-sound[aria-pressed=true]'), 'no sound');
       await v.press('#to-sound');
       await v.press('#to-photo', 2500);
-      await v.is("given.includes('almaty.jpg')", 'no photo');
+      await v.is("given.includes('astana.jpg')", 'no photo');
       await v.press('#to-map', 5500);
       await v.look('the map again');
       await v.is("app.outside.stage === 'map'", 'still in the street');
@@ -251,15 +238,15 @@ const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
     },
   ],
   eggs: [
-    '#yeti',
+    '#bars',
     async (v) => {
       await v.until(LED, 3000);
       await v.look('a link to an easter egg');
-      await v.is("location.hash === '#yeti'", 'the address does not say where this is');
+      await v.is("location.hash === '#bars'", 'the address does not say where this is');
       await v.press('#paper-send', 700);
       await v.is("document.querySelector('#paper-send').textContent === app.ui.text.copied", 'nobody says that the link is copied');
       await v.press('#guide-next', 3000);
-      await v.until(`${LED} && location.hash !== '#yeti'`, 1500);
+      await v.until(`${LED} && location.hash !== '#bars'`, 1500);
       await v.look('the next one');
       await v.press('#guide-leave', 700);
       await v.press('#to-map', 5500);
@@ -268,7 +255,7 @@ const PARTS: Record<string, [string, (v: Visitor) => Promise<void>]> = {
       await v.look('everything that is hidden');
       await v.press('#eggs-map', 5000);
       await v.look('all of them over the map');
-      await v.is(shown('#tease[data-stays]'), 'nobody says what the apples are for');
+      await v.is(shown('#tease[data-stays]'), 'nobody says what the eggs are for');
       await v.press('#eggs-now', 700);
       await v.press('#eggs-seek', 1500);
       await v.until(`${OUT} && ${shown('#hunt-way')}`, 4000);

@@ -97,7 +97,7 @@ export class Life {
 
   sky({ hour, weather }: When): void {
     this.hour = hour;
-    this.wet = Number(weather === 'rain' || weather === 'snow' || weather === 'storm');
+    this.wet = Number(weather === 'rain' || weather === 'snow' || weather === 'storm' || weather === 'buran');
   }
 
   leave(): void {
@@ -156,7 +156,7 @@ export class Life {
       list.set([at.x, at.y, z, turn, 1, tone, 100 + kind.model, state], n++ * THING);
     }
     // hardly anybody rides through snow and rain, and nobody orders a pizza to the top of a mountain
-    this.riders.step(Math.min(dt, 0.1), x, y, city.height(x, y) > 1250 ? 0 : full * (this.wet || city.uniforms.uGrass.value.w < 700 ? 0.2 : 1), 1.7);
+    this.riders.step(Math.min(dt, 0.1), x, y, city.height(x, y) > 1250 ? 0 : full * (this.wet || city.uniforms.uGrass.value.w < 400 ? 0.2 : 1), 1.7);
     for (let k = 0; k < this.riders.count * PERSON && (n + 1) * THING <= list.length; k += PERSON) {
       const [px, py, , turn, , look] = this.riders.list.subarray(k, k + PERSON);
       const model = look < 0.62 ? COURIER : SCOOTER;

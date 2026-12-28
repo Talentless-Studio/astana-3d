@@ -85,7 +85,7 @@ export async function answer(q: Question): Promise<Answer> {
         .bottom .osm[href*="openstreetmap"] { visibility: visible; position: fixed; left: 18px; bottom: ${q.height > q.width ? 142 : 14}px; text-decoration: none; text-shadow: 0 0 10px rgb(var(--shade) / 0.9), 0 0 3px rgb(var(--shade)) }\`;
       document.head.append(s);
     }`);
-    const folder = mkdtempSync(join(tmpdir(), 'almaty-3d-'));
+    const folder = mkdtempSync(join(tmpdir(), 'astana-3d-'));
     const plate = q.plate === 'no' ? null : await look(tab, join(folder, 'plate.png'));
     await tab.run("document.querySelector('.top').style.display = 'none'");
     const credit = await look(tab, join(folder, 'credit.png'));

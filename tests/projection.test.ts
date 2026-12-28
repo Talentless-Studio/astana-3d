@@ -1,7 +1,7 @@
 /**
  * projection.json was made with PROJ 9.8.1, not with our own code:
- *   +proj=tmerc +lat_0=43.238 +lon_0=76.9455 +k=1 +ellps=WGS84
- * The Python copy of the formulas in blender/import_almaty.py is checked against the same file.
+ *   +proj=tmerc +lat_0=51.1283 +lon_0=71.4304 +k=1 +ellps=WGS84
+ * The Python copy of the formulas in blender/import_astana.py is checked against the same file.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -30,7 +30,7 @@ test('there and back again', () => {
 });
 
 test('the importer for Blender carries the same formulas', (t) => {
-  const source = readFileSync(join(import.meta.dirname, '../blender/import_almaty.py'), 'utf8');
+  const source = readFileSync(join(import.meta.dirname, '../blender/import_astana.py'), 'utf8');
   const formulas = source.slice(source.indexOf('LAT0, LON0'), source.indexOf('# ----', source.indexOf('def project')));
   const script = `import json, math, sys\n${formulas}\nprint(json.dumps([project(*p) for p in json.loads(sys.argv[1])]))`;
   let out: string;

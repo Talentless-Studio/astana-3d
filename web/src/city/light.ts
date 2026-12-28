@@ -1,5 +1,5 @@
 /**
- * Where the sun stands over Almaty and what that does to every colour: a clock, a season and
+ * Where the sun stands over Astana and what that does to every colour: a clock, a season and
  * the weather go in, the uniforms of the sky, the light and the leaves come out. Knows nothing
  * about the graphics card, so that the tests can ask it anything.
  */
@@ -8,18 +8,19 @@ import type { Vec3 } from './ground.ts';
 
 export const SEASONS = ['winter', 'spring', 'summer', 'autumn'] as const;
 export type Season = (typeof SEASONS)[number];
-export const WEATHERS = ['clear', 'cloudy', 'rain', 'snow', 'storm', 'fog'] as const;
+export const WEATHERS = ['clear', 'cloudy', 'rain', 'snow', 'storm', 'buran', 'fog'] as const;
 export type Weather = (typeof WEATHERS)[number];
 
-/** The day of the year that stands for a season: snow still lies, the apricots are in bloom, the heat, the leaves are yellow. */
-const DAY: Record<Season, number> = { winter: 41, spring: 106, summer: 188, autumn: 288 };
+/** The day of the year that stands for a season: snow lies, the lilac is in bloom, the heat, the birches are yellow. */
+const DAY: Record<Season, number> = { winter: 41, spring: 138, summer: 188, autumn: 268 };
 /** Kazakhstan has lived in one time zone since March 2024. */
 const ZONE = 5;
 const RAD = Math.PI / 180;
 
-export const seasonOf = (month: number): Season => (month < 2 || month === 11 ? 'winter' : month < 5 ? 'spring' : month < 8 ? 'summer' : month < 11 ? 'autumn' : 'winter');
+/** Snow lies in Astana from November until the end of March. */
+export const seasonOf = (month: number): Season => (month < 3 || month > 9 ? 'winter' : month < 5 ? 'spring' : month < 8 ? 'summer' : 'autumn');
 
-/** Unit vector to the sun: x east, y north, z up. `hour` is what the clocks of Almaty show. Good to a third of a degree. */
+/** Unit vector to the sun: x east, y north, z up. `hour` is what the clocks of Astana show. Good to a third of a degree. */
 export function sunAt(day: number, hour: number): Vec3 {
   const turn = (2 * Math.PI * (day - 1 + (hour - 12) / 24)) / 365.25;
   const tilt = 0.006918 - 0.399912 * Math.cos(turn) + 0.070257 * Math.sin(turn) - 0.006758 * Math.cos(2 * turn) + 0.000907 * Math.sin(2 * turn) - 0.002697 * Math.cos(3 * turn) + 0.00148 * Math.sin(3 * turn);
@@ -123,10 +124,12 @@ const SKY: Record<Weather, [number, number, number, number, number, number, numb
   rain: [0.94, 2.4, 0.00016, 1, 0.75, 0, 0.5],
   snow: [0.92, 3, 0.0007, 0, 0, 1, 0.3],
   storm: [1, 3, 0.0003, 1, 1, 0, 1],
+  // the blizzard of the steppe: the snow flies sideways and the next house is gone
+  buran: [0.955, 3, 0.0042, 0, 0, 1, 1],
   fog: [0.7, 2, 0.0062, 0.35, 0, 0, 0.1],
 };
 
-/** The moon that lights the northern faces of the mountains. It stands still: it is a lamp, not a clock. */
+/** The moon over the steppe. It stands still: it is a lamp, not a clock. */
 export const MOON: Vec3 = [-0.66, 0.52, 0.3];
 
 /** Everything between two states of the weather is a state too: `share` runs from `was` to `weather`. */
@@ -182,7 +185,7 @@ export function lightAt(sun: Vec3, weather: Weather, was: Weather = weather, sha
 
 /** What grows and what lies on the ground. Colours are linear, the way the shaders want them. */
 export interface Growth {
-  /** metres above the sea; higher up there is snow. The city lies between 600 and 1000 m */
+  /** metres above the sea; higher up there is snow. The city lies at 350 m */
   snowLine: number;
   /** crowns: colour and how full they are */
   leaf: Vec3;
@@ -191,21 +194,21 @@ export interface Growth {
   leaf2: Vec3;
   /** blossom, 0..1 */
   bloom: number;
-  /** grass in the city and the foothills, and high up */
+  /** grass in the city and on the steppe, and high up */
   grass: Vec3;
   meadow: Vec3;
   /** dead leaves on the ground, 0..1 */
   litter: number;
-  /** water runs in the aryks */
+  /** water runs in the ditches */
   flow: number;
 }
 export const GROWTH: Record<Season, Growth> = {
   winter: { snowLine: -3000, leaf: [0.09, 0.07, 0.055], leaves: 0, leaf2: [0.1, 0.075, 0.06], bloom: 0, grass: [0.17, 0.145, 0.085], meadow: [0.19, 0.16, 0.095], litter: 0.15, flow: 0 },
-  // the hills over the city are green until June…
-  spring: { snowLine: 2150, leaf: [0.082, 0.124, 0.034], leaves: 0.72, leaf2: [0.112, 0.146, 0.048], bloom: 1, grass: [0.078, 0.108, 0.036], meadow: [0.104, 0.122, 0.052], litter: 0.05, flow: 1 },
-  // …and yellow after it, only the slopes under the spruce stay green all summer
+  // the steppe is green until June…
+  spring: { snowLine: 2150, leaf: [0.082, 0.124, 0.034], leaves: 0.8, leaf2: [0.112, 0.146, 0.048], bloom: 0.5, grass: [0.078, 0.108, 0.036], meadow: [0.104, 0.122, 0.052], litter: 0.05, flow: 1 },
+  // …and yellow after it
   summer: { snowLine: 3650, leaf: [0.034, 0.064, 0.021], leaves: 1, leaf2: [0.05, 0.079, 0.028], bloom: 0, grass: [0.176, 0.146, 0.072], meadow: [0.071, 0.098, 0.037], litter: 0, flow: 1 },
-  autumn: { snowLine: 2900, leaf: [0.262, 0.158, 0.034], leaves: 0.8, leaf2: [0.196, 0.072, 0.026], bloom: 0, grass: [0.172, 0.139, 0.072], meadow: [0.176, 0.142, 0.07], litter: 1, flow: 0.6 },
+  autumn: { snowLine: 2900, leaf: [0.27, 0.178, 0.034], leaves: 0.8, leaf2: [0.226, 0.118, 0.028], bloom: 0, grass: [0.172, 0.139, 0.072], meadow: [0.176, 0.142, 0.07], litter: 1, flow: 0.6 },
 };
 
 export function growthBetween(from: Season, to: Season, share: number): Growth {

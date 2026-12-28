@@ -13,7 +13,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.append(str(Path(__file__).resolve().parent))
-from import_almaty import import_city  # noqa: E402
+from import_astana import import_city  # noqa: E402
 
 
 class Graph:
@@ -155,16 +155,16 @@ def _flat(colour):
 
 def night_materials():
     return {
-        "terrain": _material("Almaty terrain", _terrain),
-        "buildings": _material("Almaty windows", _windows),
-        "roads": _material("Almaty roads", _road),
-        "water": _material("Almaty ice", _flat((0.05, 0.10, 0.17, 1))),
-        "parks": _material("Almaty parks", _flat((0.10, 0.13, 0.17, 1))),
+        "terrain": _material("Astana terrain", _terrain),
+        "buildings": _material("Astana windows", _windows),
+        "roads": _material("Astana roads", _road),
+        "water": _material("Astana ice", _flat((0.05, 0.10, 0.17, 1))),
+        "parks": _material("Astana parks", _flat((0.10, 0.13, 0.17, 1))),
     }
 
 
 def night_sky():
-    world = bpy.data.worlds.new("Almaty night")
+    world = bpy.data.worlds.new("Astana night")
     bpy.context.scene.world = world
     world.node_tree.nodes.clear()
     g = Graph(world.node_tree)
@@ -201,7 +201,7 @@ def camera(position, target, vertical_fov=24.0):
 
 
 def bloom(threshold=1.0, strength=0.35):
-    tree = bpy.data.node_groups.new("Almaty bloom", "CompositorNodeTree")
+    tree = bpy.data.node_groups.new("Astana bloom", "CompositorNodeTree")
     bpy.context.scene.compositing_node_group = tree
     tree.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
     layers, glare, out = (tree.nodes.new(k) for k in ("CompositorNodeRLayers", "CompositorNodeGlare", "NodeGroupOutput"))

@@ -4,7 +4,7 @@
  *   node builder/looks.ts again    looks again where a tree is in the way
  *   node builder/looks.ts all      everything anew
  * The street around every note is built as in the browser. The eye stands on free ground, nothing is between
- * it and the apple, and behind the apple there is a landmark, the mountains or at least a long view.
+ * it and the apple, and behind the apple there is a landmark or at least a long view.
  * What a person knows better is changed in content/looks.json by hand.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -87,8 +87,6 @@ export function lookAt(x0: number, y0: number): Look {
         const seen = open > Math.min(d - m.radius, 60) - 6 || m.height > 60;
         if (seen) score += 1.6 * (1 - d / 520) * Math.cos(off * RAD * 1.6);
       }
-      // the mountains are in the south
-      if (open > 25) score += 0.35 * Math.max(Math.cos((heading - 180) * RAD), 0);
       if (road(ex, ey)) score -= 0.2;
       score -= Math.abs(far - 6.8) * 0.03;
       if (score > most) [most, best] = [score, [from, far, 2.3]];

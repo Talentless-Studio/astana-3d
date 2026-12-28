@@ -76,7 +76,6 @@ test('a landmark is shown from its front, the back is often a guess', () => {
   const turns = new Map<string, number>(json('landmarks/landmarks.json').map((l: { id: string; rotation_deg: number }) => [l.id, l.rotation_deg]));
   for (const { id, heading } of json('public/data/landmarks.json') as { id: string; heading: number }[]) {
     const off = Math.abs(((heading + turns.get(id)! + 540) % 360) - 180);
-    // the tower is round, and the front of the monument has no mountains behind it
-    if (!['koktobe_tower', 'independence_monument'].includes(id)) assert.ok(off < 60, `${id}: ${off.toFixed(0)} degrees from its front`);
+    assert.ok(off < 60, `${id}: ${off.toFixed(0)} degrees from its front`);
   }
 });

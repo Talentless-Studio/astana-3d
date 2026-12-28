@@ -1,4 +1,4 @@
-/* Over the street: the plate of the house one stands at, the apples, what one can do. */
+/* Over the street: the plate of the house one stands at, the eggs, what one can do. */
 #ui[data-out] > :is(.top, .bottom) {
   display: none;
 }
@@ -160,7 +160,7 @@
 }
 /* somebody, not something */
 #paper[data-wonder]::after {
-  color: #d69a1c;
+  color: #0c8fb3;
 }
 #paper .row {
   margin-top: 5px;
@@ -282,7 +282,7 @@
   letter-spacing: -0.02em;
 }
 
-/* ---- apples on the compass */
+/* ---- eggs on the compass */
 
 #ui[data-out] #compass {
   z-index: 1;
@@ -295,14 +295,14 @@
   height: 9px;
   margin: -4.5px 0 0 -4.5px;
   border-radius: 50%;
-  background: #e2341f;
+  background: #ffb51c;
   box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
 }
 .disc u.wonder {
   width: 13px;
   height: 13px;
   margin: -6.5px 0 0 -6.5px;
-  background: #ffc02e;
+  background: #19b6dc;
 }
 
 /* ---- in the tunnel */

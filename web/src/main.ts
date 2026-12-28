@@ -19,7 +19,7 @@ import { browserTongue, date, decimal, number, TEXT, type Tongue, TONGUES } from
 import { Hunt } from './ui/hunt.ts';
 import { type Found, Ui } from './ui/ui.ts';
 
-const REPO = 'https://github.com/Talentless-Studio/almaty-3d';
+const REPO = 'https://github.com/Talentless-Studio/astana-3d';
 const TERRAIN = 'https://github.com/tilezen/joerd/blob/master/docs/attribution.md';
 /** /en/ and /kk/ (web/heads.ts) lie one floor below the files, and there the address has chosen the language. */
 const { lang, dataset: { root } } = document.documentElement;
@@ -46,7 +46,7 @@ const ui = new Ui(remembered && TONGUES.includes(remembered) ? remembered : brow
   again: release,
   smog: () => setSmog(!smogOn),
   light: () => setDay(!climate.day),
-  mountains: () => (outside.stage === 'out' ? outside.down!.face180() : void go({ heading: 180, tilt: Math.min(rig.pose.tilt, 24) }, 1.1)),
+  north: () => (outside.stage === 'out' ? outside.down!.north() : void go({ heading: 0 }, 1.1)),
   share: () => share(null, 'share'),
   tongue: (t) => {
     ui.speak(t);
@@ -66,7 +66,7 @@ const ui = new Ui(remembered && TONGUES.includes(remembered) ? remembered : brow
   sky: (to) => {
     skied = true;
     if (to) return setClimate(to, to.hour === undefined ? 2.4 : 0.3);
-    // the clocks of Almaty are five hours ahead of Greenwich, all year round
+    // the clocks of Astana are five hours ahead of Greenwich, all year round
     const now = new Date(Date.now() + 5 * 3600e3);
     setClimate({ hour: now.getUTCHours() + now.getUTCMinutes() / 60, season: seasonOf(now.getUTCMonth()) });
   },
@@ -85,7 +85,7 @@ const hunt = new Hunt(eggs, () => ui.text, () => ui.tongue, {
     ui.seen();
     if (deed !== 'sky') return void outside.send((down) => down.act(deed));
     skied = true;
-    setClimate({ weather: 'storm' });
+    setClimate({ season: 'winter', weather: 'buran' });
     ui.weather(true);
   },
   speak: () => ui.speak(ui.tongue),
@@ -125,7 +125,8 @@ let fresh = true;
 /** nobody has touched anything yet: the camera drifts by itself */
 let drifting = !calm.matches && !link.pose;
 
-const HOME: Pose = { x: 300, y: -1500, distance: 7000, heading: 176, tilt: 13 };
+/** Along the great axis: Khan Shatyr in front, Baiterek in the middle, Ak Orda behind it. */
+const HOME: Pose = { x: -500, y: 130, distance: 3600, heading: 104, tilt: 14 };
 rig.set({ ...HOME, ...link.pose });
 ui.switches(climate.day, smogOn);
 ui.climate(climate.when);
@@ -163,7 +164,7 @@ function setSmog(on: boolean): void {
     wind.go(-20000, 0);
     smog.go(1, calm.matches ? 0 : 3.2);
   } else if (calm.matches) smog.go(0, 0);
-  // …and only the wind from the mountains takes it away
+  // …and only the wind from the steppe takes it away
   else wind.go(32000, 6.5, -13000);
   ui.switches(climate.day, smogOn);
   remember();
@@ -265,7 +266,7 @@ function visit(hit: Hit, area: Ground, pose: Partial<Pose> = {}): void {
     return { names: hit.names, number: null, wide: true, notes: [...(hit.former ? [t.former(hit.former)] : []), ...(hit.also ? [t.also(hit.also)] : []), t.hectares(decimal(area.hectares, ui.tongue))], link: page(area.id) };
   });
   const side = Math.sqrt(area.hectares * 1e4);
-  void go({ x: hit.x, y: hit.y, distance: Math.min(Math.max(side * 3, 450), 6000), heading: 180, tilt: 26, ...pose }).then(remember);
+  void go({ x: hit.x, y: hit.y, distance: Math.min(Math.max(side * 3, 450), 6000), heading: 0, tilt: 26, ...pose }).then(remember);
 }
 
 function select(h: House, address: Address | null, fly = true): void {
@@ -295,11 +296,11 @@ function select(h: House, address: Address | null, fly = true): void {
   else remember();
 }
 
-/** Close enough to see the windows, low enough to have the mountains behind. */
+/** Close enough to see the windows, low enough to have the sky behind. */
 function frameFor(h: House): Pose {
-  const heading = h.mark?.heading ?? 180;
+  const heading = h.mark?.heading ?? 0;
   if (h.height < 8 && h.mark) return { x: h.x, y: h.y, distance: 105, heading, tilt: 19 };
-  // a landmark that lies more than it stands, Medeu, would be a small plate far away
+  // a landmark that lies more than it stands would be a small plate far away
   const wide = Math.min(h.radius * 7, h.mark ? 720 : 1400);
   const distance = Math.min(Math.max(wide, h.height * 7, h.mark ? 200 : 330), 1400);
   return { x: h.x, y: h.y, distance, heading, tilt: innerWidth < innerHeight ? 15 : 13 };
@@ -338,7 +339,7 @@ rig.onTap = async (x, y) => {
   select(h, h.tile < 0 ? null : (await index()).at(h.tile, h.slot), false);
 };
 
-// ------------------------------------------------------------ apples over the map
+// ------------------------------------------------------------ eggs over the map
 
 let pins: Pins | null = null;
 let hanging: Promise<Pins> | null = null;
@@ -383,13 +384,13 @@ async function chart(on: boolean, from: Partial<Pose> | null = null): Promise<vo
     hunt.tease(false);
     return ui.message(ui.text.lost);
   }
-  const over: Pose = { x: 1300, y: -900, distance: innerWidth < innerHeight ? 15000 : 11000, heading: 176, tilt: 34, ...from };
+  const over: Pose = { x: 200, y: 300, distance: innerWidth < innerHeight ? 15000 : 11000, heading: 0, tilt: 40, ...from };
   all.wave(over.x, over.y);
   all.all = true;
   await go(over);
 }
 
-/** Says what the apple under the pointer is about. */
+/** Says what the egg under the pointer is about. */
 function point(at: { x: number; y: number } | null): void {
   const hit = at && outside.stage === 'map' ? pins?.pick(rig.camera, at.x, at.y, innerWidth, innerHeight, 14) : null;
   canvas.style.cursor = hit ? 'pointer' : '';
@@ -578,20 +579,20 @@ const outside = new Outside({
   remember,
   say: (what) => ui.message(what && ui.text[what]),
 });
-/** The first step into the street, for those who have not chosen a place: Dostyk avenue with the hotel that everybody knows. */
-const DOOR = { x: 910, y: 881, heading: 156, pitch: 14 };
+/** The first step into the street, for those who have not chosen a place: the boulevard with Baiterek at the end of it. */
+const DOOR = { x: -230, y: 12, heading: 92, pitch: 11 };
 
 /** Down to the house that has been chosen, or to the middle of the picture. */
 function goOut(): void {
   ui.weather(false);
-  // the mountains are worth more by day; whoever has asked for the night gets the night
+  // the city is worth more by day; whoever has asked for the night gets the night
   if (!skied && !climate.day) setClimate({ hour: DAY_HOUR }, 3.2);
   const { x, y, distance, heading } = rig.pose;
   if (house?.mark) {
     void outside.go(standOf(house.mark));
   } else if (house) {
     const { x, y, tile, slot } = house;
-    void outside.go({ x, y, heading: 180, pitch: 8 }, { door: [tile, slot], anywhere: true });
+    void outside.go({ x, y, heading: 0, pitch: 8 }, { door: [tile, slot], anywhere: true });
   } else if (ground || distance < 4500) void outside.go({ x, y, heading, pitch: 3 }, { anywhere: true });
   else void outside.go(DOOR);
 }
@@ -599,8 +600,8 @@ function goOut(): void {
 async function photo(): Promise<void> {
   const { hud } = outside.down!;
   view.render(city.scene, rig.camera);
-  const blob = await picture(canvas, hud.address, 'almaty.talentless.studio');
-  if (blob) await give(blob, 'almaty.jpg', ui.text.shareText(hud.address), location.href.split('#')[0] + here());
+  const blob = await picture(canvas, hud.address, 'astana.talentless.studio');
+  if (blob) await give(blob, 'astana.jpg', ui.text.shareText(hud.address), location.href.split('#')[0] + here());
 }
 
 let last = 0;

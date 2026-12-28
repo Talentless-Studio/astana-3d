@@ -89,7 +89,7 @@ vec3 air(vec3 colour, vec3 p) {
   float len = length(way);
   vec3 dir = way / max(len, 1e-3);
   float clean = 2.2e-5 * uAir.x;
-  float depth = len * clean * thin(uEye.z - 650.0, p.z - 650.0, 900.0);
+  float depth = len * clean * thin(uEye.z - 200.0, p.z - 200.0, 900.0);
   vec3 haze = skyColour(vec3(dir.xy, 0.012));
   haze += LAMP * textureLod(uMap, (p.xy - uMapBox.xy) * uMapBox.z, 6.0).a * 0.050 * uNight * uDim;
   colour = mix(haze, colour, exp(-depth));
@@ -106,13 +106,13 @@ vec3 air(vec3 colour, vec3 p) {
     colour = mix(colour, grey, thick);
   }
   if (uSmog.x > 0.001) {
-    // the lid of the inversion, about 100 m above Republic Square, gently waving
-    float down = uEye.z > 1000.0 && p.z < 990.0 ? (uEye.z - 985.0) / (uEye.z - p.z) : 0.0;
+    // the lid of the inversion, about 120 m above the streets, gently waving
+    float down = uEye.z > 500.0 && p.z < 490.0 ? (uEye.z - 485.0) / (uEye.z - p.z) : 0.0;
     vec2 at = uEye.xy + way.xy * down;
     vec4 n = texture(uNoise, at / 5200.0 + vec2(uTime * 0.0011, uTime * 0.0004));
     vec4 m = texture(uNoise, at / 1500.0 - vec2(uTime * 0.0021, 0.0));
-    float lid = 975.0 + (n.z - 0.5) * 95.0 + (m.z - 0.5) * 34.0;
-    // the wind comes down from the mountains and pushes the smog north
+    float lid = 475.0 + (n.z - 0.5) * 95.0 + (m.z - 0.5) * 34.0;
+    // the wind of the steppe comes from the south and pushes the smog north
     float here = smoothstep(uSmog.y - 2600.0, uSmog.y + 1200.0, at.y + (n.w - 0.5) * 3000.0);
     float thick = 1.0 - exp(-len * under(uEye.z - lid, p.z - lid) * 0.0046 * uSmog.x * here * (0.72 + 0.56 * m.z));
     float glow = textureLod(uMap, (at - uMapBox.xy) * uMapBox.z, 5.0).a;
@@ -134,7 +134,7 @@ float cloudAt(vec2 p) {
 /** How much of the sun they let through to a point. */
 float cloudShade(vec3 p) {
   if (uCloud.x < 0.15 || uSun.z < 0.03) return 1.0;
-  return 1.0 - 0.72 * cloudAt(p.xy + uSun.xy / max(uSun.z, 0.16) * (3400.0 - p.z));
+  return 1.0 - 0.72 * cloudAt(p.xy + uSun.xy / max(uSun.z, 0.16) * (2950.0 - p.z));
 }
 
 /** How much snow lies at this height, 0..1; n = noise, 0..1. */
@@ -144,7 +144,7 @@ const vec3 SNOW = vec3(0.70, 0.76, 0.86);
 /** Trampled snow, cars, bare trees: the city floor is darker than the fields. */
 /** Grass that somebody waters. It is still green when the leaves above it are not. */
 vec3 lawnGreen() { return mix(mix(uLeaf.rgb, uLeaf2.rgb, 0.45) * 1.55, vec3(0.074, 0.098, 0.034), uMeadow.w); }
-vec3 cityFloor() { return mix(vec3(0.150, 0.142, 0.126), vec3(0.50, 0.52, 0.55), snowAt(850.0, 0.5)) * mix(vec3(1.0), vec3(0.37, 0.365, 0.39), uNight * snowAt(850.0, 0.5)); }
+vec3 cityFloor() { return mix(vec3(0.150, 0.142, 0.126), vec3(0.50, 0.52, 0.55), snowAt(350.0, 0.5)) * mix(vec3(1.0), vec3(0.37, 0.365, 0.39), uNight * snowAt(350.0, 0.5)); }
 float cityAt(vec2 p, float street) { return smoothstep(0.03, 0.42, textureLod(uMap, (p - uMapBox.xy) * uMapBox.z, 2.5).g + street * 0.8) * 0.88; }
 
 /** Light of the sky, the moon and the sun on a plain surface. */
@@ -214,7 +214,7 @@ Land landAt(vec3 at, vec2 slope, vec4 land) {
   // between the houses lie yards: grass and bare earth, the same as in the streets (street/glsl.ts)
   vec3 lawn = mix(uGrass.rgb * 0.95, lawnGreen(), uLeaf.a * 0.75) * (0.80 + 0.45 * broad.w);
   vec3 yards = mix(vec3(0.150, 0.122, 0.092), lawn, smoothstep(0.20, 0.50, fine.z * 0.5 + mid.w * 0.5));
-  yards = mix(cityFloor(), yards, (1.0 - snowAt(850.0, 0.5)) * trees * 0.85 * (1.0 - smoothstep(0.10, 0.45, land.a)));
+  yards = mix(cityFloor(), yards, (1.0 - snowAt(350.0, 0.5)) * trees * 0.85 * (1.0 - smoothstep(0.10, 0.45, land.a)));
   // from above the city drowns in its gardens as long as the trees have leaves
   vec3 blocks = mix(yards, leaves * 0.95, uLeaf.a * (1.0 - trees) * 0.90 * smoothstep(0.28, 0.50, mid.w * 0.45 + fine.w * 0.55) * (1.0 - land.a));
   body = mix(body, blocks * (0.75 + 0.5 * fine.w), cityAt(at.xy, land.a) * (1.0 - land.r * 0.7) * (1.0 - run));
@@ -474,7 +474,7 @@ out vec4 fragColour;
 
 const float HOUSE = 0.0, FLATS = 1.0, SHOP = 2.0, OFFICE = 3.0, INDUSTRY = 4.0, SCHOOL = 5.0, HEALTH = 6.0, OTHER = 11.0;
 
-/** Colour of a lit window. Almaty glows warm, with some cold kitchens and the odd plant lamp. */
+/** Colour of a lit window. Astana glows warm, with some cold kitchens and the odd plant lamp. */
 vec3 lampOf(float r) {
   if (r < 0.62) return mix(vec3(1.0, 0.50, 0.17), vec3(1.0, 0.64, 0.30), r / 0.62);
   if (r < 0.86) return vec3(1.0, 0.80, 0.55);
@@ -842,9 +842,9 @@ void main() {
   float z = groundAt(foot);
   // woods that nobody has mapped yet cover the slopes between 1500 and 2800 m
   float wild = smoothstep(1350.0, 1650.0, z) * (1.0 - smoothstep(2500.0, 2800.0, z)) * 0.55 * (1.0 - land.a) * step(land.g, 0.3);
-  // apple trees and poplars in the yards: OpenStreetMap does not know them, but Almaty is full of them
+  // poplars, birches and elms in the yards: OpenStreetMap knows only few of them
   float dense = textureLod(uMap, (foot - uMapBox.xy) * uMapBox.z, 1.5).g;
-  float yard = smoothstep(0.02, 0.10, dense) * (1.0 - smoothstep(0.42, 0.60, dense)) * step(land.g, 0.3) * step(land.a, 0.2) * step(land.r, 0.1) * step(z, 1400.0) * 0.52;
+  float yard = smoothstep(0.02, 0.10, dense) * (1.0 - smoothstep(0.42, 0.60, dense)) * step(land.g, 0.3) * step(land.a, 0.2) * step(land.r, 0.1) * step(z, 1400.0) * 0.27;
   // woods are dense, parks and streets are not
   float chance = max(max(land.r > 0.8 ? 0.80 : land.r > 0.57 ? 0.45 : land.r > 0.5 ? 0.95 : land.r * 0.8, wild), yard);
   if (r > chance || land.b > 0.02 || cut(foot)) return;
@@ -886,7 +886,7 @@ void main() {
   float white = snowAt(vPos.z, 0.5);
   vec3 bark = mix(vec3(0.120, 0.090, 0.072), vec3(0.190, 0.155, 0.130), r);
   vec3 leaf = mix(uLeaf.rgb, uLeaf2.rgb, step(0.62, fract(vTree.x * 31.3))) * (0.75 + 0.5 * r);
-  leaf = mix(leaf, vec3(0.62, 0.50, 0.52), uLeaf2.a * step(0.80, fract(vTree.x * 57.1)) * 0.85); // apricots and apples in bloom
+  leaf = mix(leaf, vec3(0.62, 0.50, 0.52), uLeaf2.a * step(0.80, fract(vTree.x * 57.1)) * 0.85); // lilac and apples in bloom
   vec3 crown = vTree.y > 0.5 ? mix(vec3(0.018, 0.046, 0.030), vec3(0.030, 0.070, 0.056), r) : mix(bark, leaf, uLeaf.a);
   float snow = trunk ? 0.0 : vTree.y > 0.5 ? smoothstep(0.10, 0.90, n.z) * (0.5 + 0.6 * r) + near * (0.12 + 0.10 * r) : mix(near * 0.45, 1.0, smoothstep(-0.55, 0.45, n.z + (vNormal.z - 0.5) * 0.9)) * (0.62 + 0.38 * r);
   crown *= 0.60 + 0.5 * vNormal.z; // light comes from above
@@ -963,14 +963,14 @@ void main() {
         float size = max(0.035, px * 0.75);
         float u = (r - 0.70) / 0.30;
         float bright = 0.10 + 1.7 * u * u * u * u * u;
-        // the lamps of the city leave only the brightest, high in the mountains one sees them all
-        bright *= mix(smoothstep(0.2, 1.3, bright), 1.0, smoothstep(950.0, 1650.0, uEye.z));
+        // the lamps of the city leave only the brightest, high over it one sees them all
+        bright *= mix(smoothstep(0.2, 1.3, bright), 1.0, smoothstep(500.0, 1200.0, uEye.z));
         float star = exp(-dot(g - at, g - at) / (size * size)) * min(1.0, 0.035 / (px * 0.75));
         star *= 1.0 + 0.35 * sin(uTime * (1.2 + 3.0 * r) + r * 400.0) * (1.0 - d.z);
         colour += mix(vec3(0.72, 0.84, 1.0), vec3(1.0, 0.86, 0.70), hash(key + 5.0)) * star * bright * smoothstep(0.03, 0.30, d.z) * uCloud.w * 0.75;
       }
     }
-    // the moon that lights the mountains
+    // the moon
     float c = dot(d, uMoon);
     float disc = smoothstep(0.99990, 0.99993, c);
     vec3 up = normalize(cross(uMoon, vec3(0.0, 0.0, 1.0)));
@@ -980,7 +980,7 @@ void main() {
   float toSun = dot(d, uSun);
   float sun = smoothstep(0.99982, 0.99990, toSun) * min(dot(uSunLight, vec3(0.8)), 9.0);
   if (uCloud.x > 0.02 && d.z > 0.01) {
-    float way = max(3400.0 - uEye.z, 250.0) / d.z;
+    float way = max(2950.0 - uEye.z, 250.0) / d.z;
     vec2 at = uEye.xy + d.xy * way;
     float c = cloudAt(at) * exp(-way / 38000.0) * smoothstep(0.01, 0.07, d.z);
     if (c > 0.0) {
@@ -997,7 +997,7 @@ void main() {
   }
   colour += vec3(1.0, 0.86, 0.66) * sun * step(0.0, d.z);
   // smog and fog hide the lower sky from someone standing in them and go on where the model ends
-  float reach = d.z < 0.0 ? min((uEye.z - 600.0) / -d.z, 60000.0) : 60000.0;
+  float reach = d.z < 0.0 ? min((uEye.z - 300.0) / -d.z, 60000.0) : 60000.0;
   bool misty = uSmog.x > 0.001 || uAir.y > 0.00001;
   fragColour = vec4(misty ? air(colour, uEye + d * max(reach, 1.0)) : colour, 1.0);
 }

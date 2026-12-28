@@ -60,62 +60,52 @@ for (const [query, answer] of [
   ['абая 10', 'проспект Абая 10'],
   ['Абай даңғылы 10', 'проспект Абая 10'],
   ['abay 10', 'проспект Абая 10'],
-  ['фурманова 100', 'проспект Назарбаева 100'],
-  ['Назарбаев 223', 'проспект Назарбаева 223'],
-  ['тимирязева 42', 'улица Тимирязева 42'],
-  ['Абылай хана 79', 'проспект Абылай Хана 79'],
-  ['аблай хана 79', 'проспект Абылай Хана 79'],
-  ['ул. абая, 52', 'проспект Абая 52'],
-  ['самал-2 33', 'Самал 2 33'],
-  ['мамыр 1', 'Мамыр 1-й микрорайон'],
-  ['алматы 2', 'Алматы-2'],
-  ['джангильдина 10', 'улица Жангельдина 10'],
+  ['победы 10', 'проспект Женис 10'],
+  ['Туран 37', 'проспект Туран 37'],
+  ['кабанбай батыра 53', 'проспект Кабанбай Батыра 53'],
+  ['кабанбай 53', 'проспект Кабанбай Батыра 53'],
+  ['республики 10', 'проспект Республики 10'],
+  ['пр. республики, 10', 'проспект Республики 10'],
+  ['бейбитшилик 10', 'улица Бейбитшилик 10'],
+  ['сейфулина 10', 'улица Сакена Сейфуллина 10'],
+  ['самал 5', 'Микрорайон Самал 5'],
+  ['иманова 10', 'улица Амангельды Иманова 10'],
 ]) test(`"${query}" finds ${answer}`, () => assert.equal(first(query), answer));
 
-test('an old street name is explained', () => assert.match(search.find('фурманова 100')[0].former ?? '', /Фурманова/));
-
-test('a second name in use today is not called an old one', () => {
-  const [hit] = search.find('арбат');
-  assert.deepEqual([hit.names.ru, hit.former, hit.also], ['проспект Жибек Жолы', null, 'Арбат']);
-});
+test('an old street name is explained', () => assert.match(search.find('победы 10')[0].former ?? '', /Победы/));
 
 test('streets with the same name say where they are', () => {
-  const [avenue, ...rest] = search.find('Абая 10');
-  assert.equal(avenue.place, undefined);
-  const villages = rest.filter((h) => h.names.ru === 'улица Абая');
-  assert.ok(villages.length > 2 && villages.every((v) => v.place?.ru));
+  const both = search.find('кенесары 40').filter((h) => h.names.ru === 'улица Кенесары');
+  assert.ok(both.length > 1 && both.every((v) => v.place?.ru));
 });
 
 test('a number that the avenue lacks still means the avenue, not a village street of the same name', () => {
-  for (const query of ['достык 5', 'абая 5', 'аль-фараби 5']) {
+  for (const query of ['улы дала 5', 'мангилик ел 55']) {
     const [hit] = search.find(query);
     assert.match(hit.names.ru, /^проспект/);
-    assert.equal(hit.instead, '5');
+    assert.equal(hit.instead, query.split(' ').at(-1));
   }
 });
 
-test('a title may be there or not', () => assert.equal(search.find('райымбек батыр 212')[0].names.ru, 'проспект Райымбека'));
+test('a title may be there or not', () => assert.equal(search.find('кабанбай 53')[0].names.ru, 'проспект Кабанбай Батыра'));
 
 test('a missing number offers the nearest one and says so', () => {
-  const [hit] = search.find('Шаляпина 21');
-  assert.equal(hit.instead, '21');
-  assert.notEqual(hit.number, '21');
+  const [hit] = search.find('сыганак 10');
+  assert.equal(hit.instead, '10');
+  assert.notEqual(hit.number, '10');
 });
 
 test('a number far from all the others leads to the street', () => {
-  const [hit] = search.find('саина 81');
-  assert.deepEqual([hit.names.ru, hit.number], ['улица Саина', null]);
+  const [hit] = search.find('туран 999');
+  assert.deepEqual([hit.names.ru, hit.number], ['проспект Туран', null]);
 });
 
 test('parks, campuses and the airport are found by the names people use', () => {
   for (const [query, name] of [
-    ['парк горького', 'Центральный парк культуры и отдыха'],
-    ['gorky park', 'Центральный парк культуры и отдыха'],
-    ['парк панфилова', 'Парк имени 28 гвардейцев-панфиловцев'],
-    ['парк первого президента', 'Парк имени Первого президента Республики Казахстан'],
-    ['казну', 'Казахский национальный университет имени аль-Фараби'],
-    ['аэропорт', 'Международный аэропорт Алматы'],
-    ['зоопарк', 'Алматинский зоопарк'],
+    ['президентский парк', 'Президентский парк'],
+    ['ботанический сад', 'Ботанический сад'],
+    ['линейный парк', 'Линейный парк'],
+    ['евразийский университет', 'Евразийский Национальный Университет им. Льва Николаевича Гумилева'],
   ]) {
     const [hit] = search.find(query);
     assert.equal(hit?.names.ru, name, query);
@@ -135,13 +125,10 @@ test('landmarks are found by the names people use', () => {
   const all = new Search(gunzipSync(readFileSync(join(import.meta.dirname, '../public/data/addresses.bin'))));
   for (const m of marks) all.add(m.id, m.names, CALLED[m.id] ?? [], m.x, m.y);
   for (const [query, id] of [
-    ['медеу', 'medeu'], ['медео', 'medeu'], ['medeo', 'medeu'], ['каток', 'medeu'],
-    ['зенковский собор', 'ascension_cathedral'], ['вознесенский собор', 'ascension_cathedral'],
-    ['кок-тобе', 'koktobe_tower'], ['коктобе', 'koktobe_tower'], ['кок-тюбе', 'koktobe_tower'], ['телебашня', 'koktobe_tower'],
-    ['есентай', 'esentai_tower'], ['ритц-карлтон', 'esentai_tower'],
-    ['отель казахстан', 'hotel_kazakhstan'], ['гостиница казахстан', 'hotel_kazakhstan'],
-    ['дворец республики', 'palace_republic'], ['дворец ленина', 'palace_republic'],
-    ['центральный музей', 'central_museum'], ['музей республики', 'central_museum'], ['орталық музей', 'central_museum'],
-    ['стела', 'independence_monument'], ['золотой человек', 'independence_monument'],
+    ['байтерек', 'bayterek'], ['бәйтерек', 'bayterek'], ['baiterek', 'bayterek'], ['чупа-чупс', 'bayterek'],
+    ['хан шатыр', 'khan_shatyr'], ['ханшатыр', 'khan_shatyr'], ['шатер', 'khan_shatyr'],
+    ['акорда', 'ak_orda'], ['ақорда', 'ak_orda'], ['пирамида', 'peace_palace'], ['дворец мира и согласия', 'peace_palace'],
+    ['хазрет султан', 'hazret_sultan'], ['главная мечеть', 'main_mosque'],
+    ['нур алем', 'nur_alem'], ['экспо', 'nur_alem'], ['абу даби плаза', 'abu_dhabi_plaza'], ['триумф астаны', 'triumph_of_astana'], ['қазақ елі', 'kazakh_eli'],
   ]) assert.equal(all.find(query)[0]?.mark, id, query);
 });

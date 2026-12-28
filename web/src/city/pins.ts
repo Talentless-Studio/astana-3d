@@ -1,5 +1,5 @@
 /**
- * Everything that is hidden, hung over the map: apples as large as a fingertip, however far away they are.
+ * Everything that is hidden, hung over the map: eggs as large as a fingertip, however far away they are.
  * Whoever searches sees what they have found so far, whoever only wants to look sees all of it.
  */
 import { BufferAttribute, DoubleSide, InstancedBufferGeometry, InstancedInterleavedBuffer, InterleavedBufferAttribute, Mesh, type PerspectiveCamera, type RawShaderMaterial, Vector3, type WebGLRenderer } from 'three';
@@ -10,10 +10,10 @@ import { warm } from './warm.ts';
 
 /** Pixels of the page: far away and near by. */
 const [SMALL, LARGE] = [17, 34];
-/** Metres from which an apple is as large as it gets. */
+/** Metres from which an egg is as large as it gets. */
 const NEAR = 1500;
 /** A surprise is larger than a note. */
-const GOLD = 1.22;
+const RARE = 1.22;
 /** Height of the model, and metres that it hangs over the ground. */
 const TALL = 0.44;
 const OVER = 4;
@@ -30,7 +30,7 @@ out vec3 vIn;
 flat out vec2 vWhat;
 void main() {
   float far = max(-(viewMatrix * vec4(aSpot.xyz, 1.0)).z, 1.0);
-  float size = clamp(${LARGE.toFixed(1)} * sqrt(${NEAR.toFixed(1)} / far), ${SMALL.toFixed(1)}, ${LARGE.toFixed(1)}) * mix(1.0, ${GOLD}, aLook.y) * aLook.x * uShare * far / ${TALL};
+  float size = clamp(${LARGE.toFixed(1)} * sqrt(${NEAR.toFixed(1)} / far), ${SMALL.toFixed(1)}, ${LARGE.toFixed(1)}) * mix(1.0, ${RARE}, aLook.y) * aLook.x * uShare * far / ${TALL};
   float a = uTime * 0.6 + aSpot.w * 6.2831853, s = sin(a), c = cos(a);
   mat2 turn = mat2(c, s, -s, c);
   vec3 p = vec3(turn * aPlace.xy, aPlace.z + 0.22 + 0.05 + 0.03 * sin(uTime * 1.7 + aSpot.w * 40.0)) * size;
@@ -49,15 +49,12 @@ uniform vec3 uSide;       // light from behind the visitor's shoulder
 out vec4 fragColour;
 void main() {
   vec3 n = normalize(vNormal) * (gl_FrontFacing ? 1.0 : -1.0);
-  float high = (vIn.z + 0.22) / 0.44;
+  float high = (vIn.z + 0.22) / 0.44, belt = smoothstep(0.17, 0.14, abs(high - 0.42));
   vec3 body;
   if (vWhat.x < 0.5) {
-    vec3 red = mix(vec3(0.62, 0.016, 0.010), vec3(0.62, 0.38, 0.05), 0.75 * smoothstep(0.92, 1.0, high) + 0.3 * smoothstep(0.30, 0.0, high) * step(0.0, vIn.x));
-    vec3 gold = mix(vec3(0.86, 0.33, 0.008), vec3(0.98, 0.55, 0.05), smoothstep(0.30, 1.0, high));
-    body = mix(red, gold, vWhat.y);
-  } else if (vWhat.x < 1.5) body = vec3(0.10, 0.055, 0.028);
-  else if (vWhat.x < 2.5) body = vec3(0.13, 0.34, 0.05);
-  else body = vec3(0.86, 0.74, 0.44);
+    vec3 gold = mix(vec3(0.86, 0.33, 0.008), vec3(0.98, 0.55, 0.05), smoothstep(0.10, 0.9, high)), sky = mix(vec3(0.004, 0.22, 0.36), vec3(0.02, 0.44, 0.60), high);
+    body = mix(mix(gold, sky, belt), mix(sky, gold, belt), vWhat.y);
+  } else body = vec3(0.80, 0.76, 0.66);
   float light = max(dot(n, uSide), 0.0);
   // a sign, not a thing: it looks the same at noon and at midnight
   vec3 colour = body * (0.42 + 0.75 * light) + vec3(0.55) * pow(light, 42.0) * step(vWhat.x, 0.5);
@@ -124,7 +121,7 @@ export class Pins {
     this.city.scene.add(...this.lots.map((l) => l.mesh));
   }
 
-  /** What somebody has seen already is an apple core, as in the street. */
+  /** What somebody has seen already is an open shell, as in the street. */
   private eaten(id: string): boolean {
     return this.eggs.found.has(id) || this.eggs.shown.has(id);
   }
@@ -185,14 +182,14 @@ export class Pins {
     const v = new Vector3(p.egg.x, p.egg.y, p.z);
     const far = -v.clone().applyMatrix4(camera.matrixWorldInverse).z;
     if (far < 1) return null;
-    const size = sizeAt(far) * (p.egg.kind === 'wonder' ? GOLD : 1);
+    const size = sizeAt(far) * (p.egg.kind === 'wonder' ? RARE : 1);
     v.z += OVER + ((0.05 + 0.22) / TALL) * size * this.uniforms.uShare.value * far;
     const { z } = v;
     v.project(camera);
     return { x: (v.x * 0.5 + 0.5) * wide, y: (0.5 - v.y * 0.5) * tall, size, z };
   }
 
-  /** A mountain stands between the eye and that place. */
+  /** A hill stands between the eye and that place. */
   private hidden(p: Pin, z: number, eye: Vector3): boolean {
     for (let k = 1; k < 48; k++) {
       const t = k / 48;

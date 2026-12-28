@@ -39,22 +39,22 @@ console.log(`  ${'all of it'.padEnd(20)} ${(total / 1e6).toFixed(2).padStart(6)}
 // ------------------------------------------------------------ frames
 
 const VIEWS = {
-  opening: [300, -1500, 7000, 176, 13],
-  centre: [0, 300, 2400, 180, 18],
-  street: [900, 2600, 800, 170, 24],
-  'close to a house': [0, 700, 330, 178, 13],
+  opening: [-500, 130, 3600, 104, 14],
+  centre: [0, 0, 1800, 90, 18],
+  street: [-700, 4400, 800, 180, 24],
+  'close to a house': [-700, 4100, 330, 178, 13],
   'whole city': [0, 0, 22000, 180, 60],
-  'blocks of flats': [-9500, -1500, 1500, 180, 16],
+  'blocks of flats': [3000, 4500, 1500, 180, 16],
 };
 /** in the streets: where, which way, and for the eagle how high over the ground */
 const STREETS = {
-  'the Palace of the Republic': [1008, 603, 100, 4],
-  'Abay and Dostyk': [905, 590, 140, 2],
-  Arbat: [-100, 2664, 264, 3],
-  'a yard': [-6500, -1500, 180, 4],
-  'private houses': [3200, 3300, 180, 4],
-  'the dam over Medeu': [9381, -9570, 346, -8],
-  'an eagle over Dostyk': [1008, 900, 180, -14, 90],
+  Baiterek: [-230, 12, 92, 11],
+  'Kabanbay Batyr avenue': [-1210, -900, 180, 2],
+  'the old centre': [-700, 4300, 180, 3],
+  'a yard': [3000, 4500, 180, 4],
+  'private houses': [5200, 5200, 180, 4],
+  'the bank of the Ishim': [-480, 3330, 0, 0],
+  'an eagle over the boulevard': [-900, 224, 100, -14, 90],
 };
 interface Frame {
   ms: number;

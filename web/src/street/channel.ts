@@ -1,5 +1,5 @@
 /**
- * Open water. Almaty has put its rivers into troughs of sloping concrete, with a sill every few metres that takes
+ * Open water. Astana has put its Ishim into a bed of sloping concrete, with a sill every few metres that takes
  * the speed out of them; in the mountains they run between stones. The map knows the middle of the water and
  * sometimes its banks. Two pictures of distances come of it: `bed`, metres inside the banks, and `gone`, as much of
  * it as nothing leads over. There the ground is open and one looks into the trough. A bridge needs no ground of its
@@ -58,7 +58,7 @@ const UNDER = 0.65;
 /** as far inside its banks as anybody asks, and as far outside */
 const [REACH, NEAR] = [8, 3];
 /** How much a lake leans at most, metres in a metre, and the squares in whose corners its height is known: eight of them side by side make a block. */
-const [LEAN, POOL] = [0.04, BLOCK / 8];
+const [LEAN, POOL] = [0.002, BLOCK / 8];
 /** what the picture of the owners says about an area with a stream and about a lake */
 const [BANKS, LAKE] = [20000, 21000];
 const CONCRETE: Tone = [0.36, 0.35, 0.33];
@@ -154,7 +154,7 @@ function meet(ax: number, ay: number, bx: number, by: number, cx: number, cy: nu
 }
 
 /**
- * A lake lies level, but the ground of the map has one number every 64 m and leans to the north wherever Almaty does:
+ * A lake lies level, but the ground of the map has one number every 64 m and leans wherever the city does:
  * level water would leave half of every pond dry. So it leans with its shores, no more than anybody notices, and stays under them everywhere.
  */
 function lakeOf(area: Area, level: Level): Lake {
