@@ -39,7 +39,7 @@ def terrain(meta, span=1500, step=20):
     """Ground of the map round a model that stands in the mountains: the repository's elevation grid in the frame of the model."""
     import numpy as np
     sys.path.insert(0, str(HERE.parent / 'blender'))
-    from import_almaty import Ground, project
+    from import_astana import Ground, project
     n = 2 * span // step + 1; a = np.linspace(-span, span, n); x, y = np.meshgrid(a, a); t = math.radians(meta['rotation_deg']); x0, y0 = project(meta['lon'], meta['lat'])
     g = Ground(); z = g.at(x0 + x * math.cos(t) - y * math.sin(t), y0 + x * math.sin(t) + y * math.cos(t)) - float(g.at(np.array(x0), np.array(y0)))
     quads = [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(n - 1) for i in range(n - 1)]

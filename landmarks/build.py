@@ -15,8 +15,8 @@ ids = [a for a in args if not a.startswith('--')] or sorted(p.stem for p in (HER
 OUT = HERE / 'out'; OUT.mkdir(exist_ok=True)
 index = HERE / 'landmarks.json'
 data = {}
-ORDER = ['koktobe_tower', 'hotel_kazakhstan', 'ascension_cathedral', 'palace_republic', 'esentai_tower', 'independence_monument', 'old_government_house',
-         'medeu', 'central_museum', 'almaty2_station']
+ORDER = ['bayterek', 'khan_shatyr', 'ak_orda', 'peace_palace', 'hazret_sultan', 'nur_alem', 'main_mosque', 'kazakh_eli', 'abu_dhabi_plaza',
+         'triumph_of_astana']
 
 for mid in ids:
     mod = importlib.import_module(mid)

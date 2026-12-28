@@ -1,4 +1,4 @@
-"""kit.py: a small mesh kit for the Almaty landmark models (Blender 5, bpy + numpy only).
+"""kit.py: a small mesh kit for the Astana landmark models (Blender 5, bpy + numpy only).
 
 Everything is metres, Z up, origin at ground centre. A building is one `Geo`: a flat list of polygons with a
 material slot name each; `to_object()` turns it into one mesh with one slot per material, `export()` writes a GLB.
